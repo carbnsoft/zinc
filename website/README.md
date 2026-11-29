@@ -28,7 +28,7 @@ npm run check:templ
 
 ## Cloudflare Workers
 
-Cloudflare Workers Builds is connected to `0mjs/zinc`. Every push or merged
+Cloudflare Workers Builds is connected to `carbnsoft/zinc`. Every push or merged
 pull request to `dev` automatically builds and deploys the docs to
 <https://zinc.carbonsoft.sh>. Other branches do not deploy to production.
 
@@ -43,7 +43,7 @@ The `zinc` Worker's build settings are:
 The deploy command checks the remote `dev` tip immediately before publishing:
 
 ```sh
-git fetch --no-tags https://github.com/0mjs/zinc.git dev && if [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ]; then npx wrangler deploy; else echo "Skipping stale docs build: dev has moved on."; fi
+git fetch --no-tags https://github.com/carbnsoft/zinc.git dev && if [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ]; then npx wrangler deploy; else echo "Skipping stale docs build: dev has moved on."; fi
 ```
 
 Keep this check in Cloudflare's deploy command so it also applies when an older
