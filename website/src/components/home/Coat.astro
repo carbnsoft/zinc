@@ -1,6 +1,7 @@
 ---
 // Cross-section of a galvanized stack: your code, a thin Zinc coat, net/http steel.
 import { Code } from "astro:components";
+import { dawnContrast } from "../../lib/dawn.mjs";
 
 const contracts = [
   { part: "server", code: "server.Handler = app", note: "Run it on a server you configure" },
@@ -23,7 +24,7 @@ const contracts = [
       {contracts.map((c, i) => (
         <li role="tab" data-link={c.part} aria-selected={String(i === 0)} tabindex={i === 0 ? "0" : "-1"}>
           <span class="note"><b class="num" aria-hidden="true">{i + 1}</b>{c.note}</span>
-          <div class="snippet"><Code code={c.code} lang="go" themes={{ light: "rose-pine-dawn", dark: "tokyo-night" }} /></div>
+          <div class="snippet"><Code code={c.code} lang="go" themes={{ light: "rose-pine-dawn", dark: "tokyo-night" }} transformers={[dawnContrast]} /></div>
         </li>
       ))}
     </ul>
@@ -415,7 +416,7 @@ const contracts = [
   }
 
   .zn span {
-    color: color-mix(in oklab, var(--z-cream) 62%, var(--z-deep));
+    color: color-mix(in oklab, var(--z-cream) 79%, var(--z-blue));
   }
 
   /* Standard middleware: the deep blue of net/http, hatched as a separate part. */
@@ -455,7 +456,7 @@ const contracts = [
 
   /* The selected contract's part is ringed; the other parts step back. */
   .section-cut[data-focus] .part {
-    opacity: 0.6;
+    opacity: 0.84;
   }
 
   .section-cut[data-focus="handler"] [data-part="handler"],

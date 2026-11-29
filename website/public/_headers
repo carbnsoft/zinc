@@ -1,0 +1,7 @@
+# Cloudflare static assets: Astro's build output in /_astro is content-hashed, so it can be cached for good.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The hero's pictures keep their names, so a day in the browser cache, then a quiet revalidation.
+/hero/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

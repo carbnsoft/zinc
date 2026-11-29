@@ -29,7 +29,7 @@
   --sl-color-white: var(--z-deep);
   --sl-color-gray-1: color-mix(in oklab, var(--z-blue) 86%, black);
   --sl-color-gray-2: var(--z-blue);
-  --sl-color-gray-3: color-mix(in oklab, var(--z-blue) 70%, var(--z-cream));
+  --sl-color-gray-3: color-mix(in oklab, var(--z-blue) 86%, var(--z-cream));
   --sl-color-gray-4: color-mix(in oklab, var(--z-blue) 48%, var(--z-cream));
   --sl-color-gray-5: var(--z-line-strong);
   --sl-color-gray-6: color-mix(in oklab, var(--z-blue) 8%, var(--z-cream));
@@ -47,9 +47,10 @@
   --sl-color-backdrop-overlay: color-mix(in oklab, var(--z-blue) 55%, transparent);
 
   --z-text: var(--z-blue);
+  /* Muted and soft ink are as light as they can be and still read at 4.5:1 (WCAG AA) on the cream */
   --z-body: color-mix(in oklab, var(--z-blue) 86%, black);
-  --z-muted: color-mix(in oklab, var(--z-blue) 70%, var(--z-cream));
-  --z-soft: color-mix(in oklab, var(--z-blue) 48%, var(--z-cream));
+  --z-muted: color-mix(in oklab, var(--z-blue) 86%, var(--z-cream));
+  --z-soft: color-mix(in oklab, var(--z-blue) 85%, var(--z-cream));
   --z-panel: var(--z-white);
   --z-panel-soft: color-mix(in oklab, var(--z-blue) 6%, var(--z-cream));
   --z-zn: var(--z-blue);
@@ -60,15 +61,18 @@
   --z-plate-line: #dfdad9;
   --z-plate-ink: #575279;
   --z-plate-strong: #286983;
-  --z-plate-mute: #9893a5;
-  --z-code-kw: #907aa9;
-  --z-code-fn: #d7827e;
-  --z-code-type: #56949f;
-  --z-code-str: #ea9d34;
-  --z-code-num: #b4637a;
-  --z-code-punct: #797593;
+  --z-plate-mute: #64606c;
+  --z-code-kw: #6c5c7f;
+  --z-code-fn: #8a5351;
+  --z-code-type: #3d6971;
+  --z-code-str: #3e6d34;
+  --z-code-num: #8f4f61;
+  --z-code-punct: #625f77;
   --z-code-prop: #286983;
-  --z-code-bad: #b4637a;
+  --z-code-bad: #8f4f61;
+  /* Tints for a marked line and plate borders: the theme's own rose and muted, which carry no text */
+  --z-code-mark: #d7827e;
+  --z-plate-rule: #9893a5;
   --z-rivet: var(--z-blue);
   --z-note: var(--z-blue);
   --z-tip: var(--z-blue);
@@ -92,6 +96,8 @@
   --z-code-punct: #89ddff;
   --z-code-prop: #73daca;
   --z-code-bad: #f7768e;
+  --z-code-mark: #7aa2f7;
+  --z-plate-rule: #6b7394;
 }
 
 /* Homepage <Code> blocks carry both themes; Shiki writes the dark colours as variables. */
@@ -708,6 +714,10 @@ starlight-menu-button button {
   color: var(--z-cream);
 }
 
+.starlight-aside--danger .starlight-aside__title {
+  color: var(--z-cream);
+}
+
 .starlight-aside__title {
   align-items: center;
   color: inherit;
@@ -805,7 +815,7 @@ starlight-menu-button button {
   font-family: var(--sl-font);
   font-size: 0.84rem;
   letter-spacing: 0;
-  opacity: 0.7;
+  opacity: 0.84;
   text-transform: none;
 }
 
