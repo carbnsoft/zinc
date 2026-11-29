@@ -104,7 +104,6 @@ body {
   text-decoration: none;
 }
 
-.z-tile,
 .z-element {
   background: var(--z-blue);
   color: var(--z-cream);
@@ -113,27 +112,16 @@ body {
   position: relative;
 }
 
-.z-tile {
-  height: 1.9rem;
-  width: 1.9rem;
+/* The mark: the fold z, in the colour of the text around it (FoldZ.astro) */
+.z-mark {
+  flex: none;
+  height: 1.45rem;
+  width: 1.45rem;
 }
 
-.z-tile-num {
-  font: 500 0.42rem/1 var(--sl-font-mono);
-  left: 0.22rem;
-  opacity: 0.8;
-  position: absolute;
-  top: 0.2rem;
-}
-
-.z-tile-sym {
-  bottom: 0.24rem;
-  font: 560 0.8rem/1 var(--sl-font);
-  left: 0;
-  letter-spacing: -0.03em;
-  position: absolute;
-  right: 0;
-  text-align: center;
+.z-mark-lead {
+  height: 2.4rem;
+  width: 2.4rem;
 }
 
 .z-word {
@@ -158,11 +146,6 @@ header.header {
 
 :root:has(.z-home):not([data-ground]) header.header .z-brand {
   color: var(--z-white);
-}
-
-:root:has(.z-home):not([data-ground]) header.header .z-tile {
-  background: var(--z-white);
-  color: var(--z-blue);
 }
 
 /* Reading progress along the header's bottom hairline.

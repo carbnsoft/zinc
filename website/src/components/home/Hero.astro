@@ -1,6 +1,7 @@
 ---
 import fs from "node:fs";
 import path from "node:path";
+import FoldZ from "../FoldZ.astro";
 
 // The release shown in the hero comes from version.go, so it cannot drift.
 const versionFile = path.resolve(process.cwd(), "../version.go");
@@ -50,7 +51,7 @@ const lines = source.split("\n").map(tokenize);
 <section class="lead z-band" data-sky>
   <div class="words">
     <p class="facts">
-      <span class="tile" aria-hidden="true"><b>30</b>Zn</span>
+      <FoldZ class="z-mark-lead" />
       <span>v{version}</span>
       <span>MIT</span>
       <span>Go 1.25+</span>
@@ -279,28 +280,8 @@ const lines = source.split("\n").map(tokenize);
     justify-content: center;
     margin: 0 0 1.5rem;
   }
-  .facts span:not(.tile) {
+  .facts span {
     opacity: 0.78;
-  }
-  .tile {
-    background: var(--z-white);
-    color: var(--z-blue);
-    display: grid;
-    font: 560 0.95rem/1 var(--sl-font);
-    height: 2.5rem;
-    letter-spacing: -0.03em;
-    padding-bottom: 0.4rem;
-    place-items: end center;
-    position: relative;
-    width: 2.5rem;
-  }
-  .tile b {
-    font: 500 0.5rem/1 var(--sl-font-mono);
-    left: 0.3rem;
-    letter-spacing: 0;
-    opacity: 0.8;
-    position: absolute;
-    top: 0.28rem;
   }
 
   /* net/http is set as code because it is code. */
