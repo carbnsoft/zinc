@@ -1,102 +1,82 @@
-/* Zinc — a bluish-silver, hairline-drawn theme for Starlight.
-   Starlight's bare :root is the dark palette; [data-theme="light"] overrides it. */
+/* Zinc — a two-colour print for Starlight: one cobalt blue and one cream, each the other's ink, with a lighter
+   white and a deeper blue for the parts that need them. It is the same print as carbonsoft.sh and its blog.
+   There is one scheme, so the palette is set whichever theme Starlight thinks it is in. */
 
-:root {
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --z-blue: #1b46c6;
+  --z-deep: #102c8a;
+  --z-cream: #f3e9d2;
+  --z-white: #fbf8ef;
+  --z-line: color-mix(in oklab, var(--z-blue) 16%, var(--z-cream));
+  --z-line-strong: color-mix(in oklab, var(--z-blue) 34%, var(--z-cream));
+  --z-out: cubic-bezier(0.16, 1, 0.3, 1);
+
   --sl-sidebar-width: 17.25rem;
-  --sl-font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --sl-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --z-code-weight: 500; /* code reads a touch heavier than UI labels */
-  --z-font-display: "Michroma", "Eurostile", "Arial Black", sans-serif;
-  --z-radius: 6px;
-  --z-radius-sm: 4px;
-  --sl-text-h1: clamp(2.1rem, 4vw, 2.75rem);
-  --sl-text-h2: 1.5rem;
-  --sl-text-h3: 1.125rem;
-  --sl-text-h4: 1rem;
+  --sl-font: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --sl-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --z-code-weight: 450;
+  --z-font-display: var(--sl-font);
+  --z-radius: 0px;
+  --z-radius-sm: 0px;
+  --sl-text-h1: clamp(2.4rem, 4.6vw, 3.6rem);
+  --sl-text-h2: 1.75rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1.05rem;
 
-  --sl-color-white: #f1f3f5;
-  --sl-color-gray-1: #e8eaec;
-  --sl-color-gray-2: #c2c7cd;
-  --sl-color-gray-3: #969da5;
-  --sl-color-gray-4: #6b727a;
-  --sl-color-gray-5: #24282d;
-  --sl-color-gray-6: #101215;
-  --sl-color-black: #07080a;
-  --sl-color-accent-low: #151a20;
-  --sl-color-accent: #aebccb;
-  --sl-color-accent-high: #dfe6ee;
-  --sl-color-text-accent: #dfe6ee;
-  --sl-color-bg: #07080a;
-  --sl-color-bg-nav: rgba(7, 8, 10, 0.86);
-  --sl-color-bg-sidebar: #07080a;
-  --sl-color-bg-inline-code: rgba(174, 188, 203, 0.08);
-  --sl-color-hairline: #181b1f;
-  --sl-color-hairline-light: #23272c;
+  /* Starlight's greys run from the strongest ink to the page */
+  --sl-color-white: var(--z-deep);
+  --sl-color-gray-1: color-mix(in oklab, var(--z-blue) 86%, black);
+  --sl-color-gray-2: var(--z-blue);
+  --sl-color-gray-3: color-mix(in oklab, var(--z-blue) 70%, var(--z-cream));
+  --sl-color-gray-4: color-mix(in oklab, var(--z-blue) 48%, var(--z-cream));
+  --sl-color-gray-5: var(--z-line-strong);
+  --sl-color-gray-6: color-mix(in oklab, var(--z-blue) 8%, var(--z-cream));
+  --sl-color-black: var(--z-cream);
+  --sl-color-accent-low: color-mix(in oklab, var(--z-blue) 10%, var(--z-cream));
+  --sl-color-accent: var(--z-blue);
+  --sl-color-accent-high: var(--z-deep);
+  --sl-color-text-accent: var(--z-blue);
+  --sl-color-bg: var(--z-cream);
+  --sl-color-bg-nav: var(--z-cream);
+  --sl-color-bg-sidebar: var(--z-cream);
+  --sl-color-bg-inline-code: color-mix(in oklab, var(--z-blue) 9%, var(--z-cream));
+  --sl-color-hairline: var(--z-line);
+  --sl-color-hairline-light: var(--z-line-strong);
+  --sl-color-backdrop-overlay: color-mix(in oklab, var(--z-blue) 55%, transparent);
 
-  --z-text: #e8eaec;
-  --z-body: #c2c7cd;
-  --z-muted: #868e97;
-  --z-soft: #5b626a;
-  --z-panel: #0d0f12;
-  --z-panel-soft: #111316;
-  --z-zn: #aebccb;
-  --z-zn-soft: rgba(174, 188, 203, 0.08);
-  --z-plate: #0f1215;
-  --z-plate-bar: #13161a;
-  --z-plate-line: #1f242a;
-  --z-plate-ink: #d8dee9;
-  --z-plate-mute: #7d889a;
-  --z-code-kw: #81a1c1;
-  --z-code-fn: #88c0d0;
-  --z-code-type: #e3c78f;
-  --z-code-str: #a3be8c;
-  --z-code-num: #b48ead;
-  --z-rivet: radial-gradient(circle at 35% 30%, #f4f6f8 0%, #b9c1ca 38%, #5d6670 100%);
-  --z-note: #aebccb;
-  --z-tip: #9fc3ad;
-  --z-caution: #d9b25c;
-  --z-danger: #e39a9a;
-  color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  --sl-color-white: #15171a;
-  --sl-color-gray-1: #22262a;
-  --sl-color-gray-2: #3b4046;
-  --sl-color-gray-3: #5f666e;
-  --sl-color-gray-4: #8a9199;
-  --sl-color-gray-5: #d3d7db;
-  --sl-color-gray-6: #e8eaed;
-  --sl-color-black: #f3f4f5;
-  --sl-color-accent-low: #e3e8ee;
-  --sl-color-accent: #5d6b7b;
-  --sl-color-accent-high: #2f3a46;
-  --sl-color-text-accent: #2f3a46;
-  --sl-color-bg: #f3f4f5;
-  --sl-color-bg-nav: rgba(243, 244, 245, 0.88);
-  --sl-color-bg-sidebar: #f3f4f5;
-  --sl-color-bg-inline-code: rgba(93, 107, 123, 0.08);
-  --sl-color-hairline: #dfe2e5;
-  --sl-color-hairline-light: #cdd1d6;
-
-  --z-text: #15171a;
-  --z-body: #3b4046;
-  --z-muted: #69717a;
-  --z-soft: #9aa1a9;
-  --z-panel: #ffffff;
-  --z-panel-soft: #eceef0;
-  --z-zn: #5d6b7b;
-  --z-zn-soft: rgba(93, 107, 123, 0.08);
-  --z-plate-line: #0f1215;
-  --z-note: #5d6b7b;
-  --z-tip: #3f6e52;
-  --z-caution: #8a6a1f;
-  --z-danger: #9c3a3a;
+  --z-text: var(--z-blue);
+  --z-body: color-mix(in oklab, var(--z-blue) 86%, black);
+  --z-muted: color-mix(in oklab, var(--z-blue) 70%, var(--z-cream));
+  --z-soft: color-mix(in oklab, var(--z-blue) 48%, var(--z-cream));
+  --z-panel: var(--z-white);
+  --z-panel-soft: color-mix(in oklab, var(--z-blue) 6%, var(--z-cream));
+  --z-zn: var(--z-blue);
+  --z-zn-soft: color-mix(in oklab, var(--z-blue) 9%, var(--z-cream));
+  /* Code plates: cobalt, with cream type */
+  --z-plate: var(--z-blue);
+  --z-plate-bar: var(--z-blue);
+  --z-plate-line: color-mix(in oklab, var(--z-cream) 24%, var(--z-blue));
+  --z-plate-ink: var(--z-cream);
+  --z-plate-mute: color-mix(in oklab, var(--z-cream) 62%, var(--z-blue));
+  --z-code-kw: #ffffff;
+  --z-code-fn: #ffffff;
+  --z-code-type: #c6d3ff;
+  --z-code-str: #ffe9a8;
+  --z-code-num: #ffe9a8;
+  --z-rivet: var(--z-blue);
+  --z-note: var(--z-blue);
+  --z-tip: var(--z-blue);
+  --z-caution: var(--z-blue);
+  --z-danger: var(--z-blue);
   color-scheme: light;
 }
 
 html {
-  background: var(--sl-color-bg);
+  background: var(--z-cream);
+  /* Full-width bands on the homepage reach past the page's column */
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -107,74 +87,88 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--z-zn) 28%, transparent);
+  background: color-mix(in oklab, var(--z-blue) 24%, transparent);
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--z-zn);
-  outline-offset: 2px;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
-/* Brand: the element tile and wordmark */
+/* Brand: the element tile, flat, and the name beside it */
 .z-brand {
   align-items: center;
+  color: var(--z-blue);
   display: flex;
-  gap: 0.75rem;
+  gap: 0.65rem;
   text-decoration: none;
 }
 
 .z-tile,
 .z-element {
-  background: #c9ced3 url("/zn-spangle-hd.webp") center / cover;
-  border-radius: var(--z-radius-sm);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 0 1px var(--sl-color-hairline-light);
-  color: #1e2226;
+  background: var(--z-blue);
+  color: var(--z-cream);
   flex: none;
   overflow: hidden;
   position: relative;
 }
 
 .z-tile {
-  height: 2.1rem;
-  width: 2.1rem;
+  height: 1.9rem;
+  width: 1.9rem;
 }
 
 .z-tile-num {
-  color: #2b3035;
-  font: 500 0.45rem/1 var(--sl-font-mono);
-  left: 0.25rem;
+  font: 500 0.42rem/1 var(--sl-font-mono);
+  left: 0.22rem;
+  opacity: 0.8;
   position: absolute;
-  top: 0.15rem;
+  top: 0.2rem;
 }
 
 .z-tile-sym {
-  bottom: 0.3rem;
-  font: 400 0.75rem/1 var(--z-font-display);
+  bottom: 0.24rem;
+  font: 560 0.8rem/1 var(--sl-font);
   left: 0;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   position: absolute;
   right: 0;
   text-align: center;
 }
 
 .z-word {
-  color: var(--z-text);
-  font: 400 0.8rem/1 var(--z-font-display);
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
+  font: 560 0.97rem/1 var(--sl-font);
+  letter-spacing: -0.02em;
 }
 
 /* Header and controls */
 header.header {
-  backdrop-filter: blur(12px);
-  background: var(--sl-color-bg-nav);
-  border-bottom: 1px solid var(--sl-color-hairline);
+  background: var(--z-cream);
+  border-bottom: 1px solid var(--z-line);
+  color: var(--z-blue);
+  transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+}
+
+/* Over the homepage's sky the bar is sky too, until the page has moved on (Hero.astro sets data-ground then) */
+:root:has(.z-home):not([data-ground]) header.header {
+  background: var(--z-blue);
+  border-bottom-color: transparent;
+  color: var(--z-white);
+}
+
+:root:has(.z-home):not([data-ground]) header.header .z-brand {
+  color: var(--z-white);
+}
+
+:root:has(.z-home):not([data-ground]) header.header .z-tile {
+  background: var(--z-white);
+  color: var(--z-blue);
 }
 
 /* Reading progress along the header's bottom hairline.
    Hidden by default so browsers without scroll timelines show nothing. */
 header.header::after {
-  background: var(--z-zn);
+  background: var(--z-blue);
   bottom: -1px;
   content: "";
   height: 1px;
@@ -206,72 +200,103 @@ header.header::after {
 }
 
 .social-icons a,
-starlight-theme-select select,
-.search-button {
-  border-radius: var(--z-radius-sm) !important;
-  color: var(--z-muted) !important;
+.search-button,
+site-search button[data-open-modal] {
+  border-radius: 0 !important;
+  color: inherit !important;
 }
 
-.search-button {
-  background: var(--z-panel);
-  border: 1px solid var(--sl-color-hairline-light) !important;
+/* The rule that stood between the icons and the theme switch has nothing to divide now */
+.social-icons::after {
+  display: none;
+}
+
+.social-icons a {
+  opacity: 0.78;
+  transition: opacity 0.3s ease;
+}
+
+.social-icons a:hover {
+  opacity: 1;
+}
+
+.search-button,
+site-search button[data-open-modal] {
+  background: transparent !important;
+  border: 1px solid color-mix(in oklab, currentColor 34%, transparent) !important;
   font-family: var(--sl-font);
   font-size: 0.84rem;
   min-height: 2.15rem;
+  transition: border-color 0.3s ease;
+}
+
+.search-button:hover,
+site-search button[data-open-modal]:hover {
+  border-color: currentColor !important;
+}
+
+site-search button[data-open-modal] kbd {
+  background: transparent;
+  border: 1px solid color-mix(in oklab, currentColor 34%, transparent);
+  border-radius: 0;
+  color: inherit;
+  font-family: var(--sl-font-mono);
+}
+
+site-search button[data-open-modal] kbd kbd {
+  border: 0;
+  padding: 0;
 }
 
 .search-button kbd,
 .sl-markdown-content kbd:not(:where(.not-content *)) {
-  background: var(--z-panel-soft);
-  border: 1px solid var(--sl-color-hairline-light);
-  border-bottom-width: 2px;
-  border-radius: var(--z-radius-sm);
-  color: var(--z-muted);
+  background: transparent;
+  border: 1px solid color-mix(in oklab, currentColor 34%, transparent);
+  border-radius: 0;
+  color: inherit;
   font-family: var(--sl-font-mono);
   font-size: 0.72em;
   padding: 0.05em 0.4em;
 }
 
-.social-icons a:hover,
-.search-button:hover {
-  border-color: var(--z-muted) !important;
-  color: var(--z-text) !important;
-}
-
 /* Search dialog */
 site-search dialog {
-  border: 1px solid var(--sl-color-hairline-light);
-  border-radius: var(--z-radius);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+  background: var(--z-cream);
+  border: 1px solid var(--z-blue);
+  border-radius: 0;
+  box-shadow: 0.5rem 0.5rem 0 var(--z-blue);
+  color: var(--z-blue);
 }
 
 #starlight__search {
-  --pagefind-ui-border-radius: 6px;
+  --pagefind-ui-border-radius: 0px;
   --pagefind-ui-font: var(--sl-font);
-  --pagefind-ui-border: var(--sl-color-hairline-light);
+  --pagefind-ui-border: var(--z-line-strong);
+  --pagefind-ui-primary: var(--z-blue);
+  --pagefind-ui-text: var(--z-body);
+  --pagefind-ui-background: var(--z-cream);
+  --pagefind-ui-tag: var(--z-zn-soft);
 }
 
 #starlight__search mark {
-  background: transparent;
-  color: var(--z-text);
-  text-decoration: underline;
-  text-decoration-color: var(--z-zn);
-  text-underline-offset: 0.2em;
+  background: var(--z-blue);
+  color: var(--z-cream);
+  padding-inline: 0.15em;
 }
 
 /* Sidebar */
 .sidebar-pane {
-  background: var(--sl-color-bg-sidebar);
-  border-inline-end: 1px solid var(--sl-color-hairline);
+  background: var(--z-cream);
+  border-inline-end: 1px solid var(--z-line);
 }
 
 .sidebar-content a {
-  border-radius: var(--z-radius-sm);
+  border-radius: 0;
   color: var(--z-body);
-  font-size: 0.875rem;
-  padding-inline: 0.6rem;
+  font-size: 0.9rem;
+  padding-inline: 0.7rem;
   position: relative;
-  transition: background 120ms ease, color 120ms ease, padding 160ms ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .sidebar-content summary {
@@ -279,11 +304,11 @@ site-search dialog {
 }
 
 .sidebar-content summary .group-label .large {
-  color: var(--z-text);
+  color: var(--z-blue);
   font-family: var(--sl-font);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-size: 0.9rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
   text-transform: none;
 }
 
@@ -295,7 +320,7 @@ site-search dialog {
 
 .sidebar-content details[open] > summary .caret,
 .sidebar-content summary:hover .caret {
-  color: var(--z-text);
+  color: var(--z-blue);
 }
 
 .sidebar-content ul ul li {
@@ -305,75 +330,118 @@ site-search dialog {
 }
 
 .sidebar-content details {
-  border-bottom: 1px solid var(--sl-color-hairline);
+  border-bottom: 1px solid var(--z-line);
   padding-block: 0.3rem;
 }
 
 .sidebar-content a:hover {
   background: var(--z-zn-soft);
-  color: var(--z-text);
+  color: var(--z-blue);
 }
 
-/* The current page carries a small polished stud, echoing the tile. */
+/* The current page is printed the other way round: cream on blue */
 .sidebar-content a[aria-current="page"],
 .sidebar-content a[aria-current="page"]:hover {
-  background: var(--z-zn-soft);
-  color: var(--z-text);
+  background: var(--z-blue);
+  color: var(--z-cream);
   font-weight: 500;
-  padding-inline-start: 1.45rem;
-}
-
-.sidebar-content a[aria-current="page"]::before {
-  background: var(--z-rivet);
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
-  content: "";
-  height: 0.4rem;
-  left: 0.6rem;
-  position: absolute;
-  top: calc(50% - 0.2rem);
-  width: 0.4rem;
 }
 
 /* Table of contents */
 .right-sidebar,
 starlight-toc,
 mobile-starlight-toc {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
+}
+
+.right-sidebar {
+  border-inline-start: 1px solid var(--z-line);
 }
 
 starlight-toc h2,
 mobile-starlight-toc .toggle {
-  color: var(--z-muted);
-  font-family: var(--sl-font-mono);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-starlight-toc nav > ul {
-  border-inline-start: 1px solid var(--sl-color-hairline);
+  color: var(--z-blue);
+  font-family: var(--sl-font);
+  font-size: 0.84rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  text-transform: none;
 }
 
 starlight-toc a {
-  border-inline-start: 1px solid transparent;
   color: var(--z-muted);
-  margin-inline-start: -1px;
-  transition: color 120ms ease, border-color 120ms ease;
+  position: relative;
+  transition: color 0.25s ease;
 }
 
 starlight-toc a:hover {
-  color: var(--z-text);
+  color: var(--z-blue);
 }
 
+/* Where you are has a dot before it */
 starlight-toc a[aria-current="true"] {
-  border-inline-start-color: var(--z-text);
-  color: var(--z-text);
+  color: var(--z-blue);
+  font-weight: 500;
 }
 
-/* Starlight 0.41 widened the right rail. EchoX is on 0.40, so retain its
-   original two-column formulas to match the reference site's geometry. */
+starlight-toc a[aria-current="true"]::before {
+  background: currentColor;
+  border-radius: 50%;
+  content: "";
+  height: 0.34em;
+  inset-inline-start: -0.15em;
+  position: absolute;
+  top: calc(50% - 0.17em);
+  width: 0.34em;
+}
+
+mobile-starlight-toc nav,
+mobile-starlight-toc summary {
+  background: var(--z-cream);
+  border-color: var(--z-line);
+}
+
+mobile-starlight-toc .toggle,
+mobile-starlight-toc .dropdown {
+  border-color: var(--z-line-strong);
+  border-radius: 0;
+}
+
+/* The menu button on phones: a plain cobalt square */
+starlight-menu-button button {
+  background: var(--z-blue);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--z-cream);
+}
+
+:root:has(.z-home):not([data-ground]) starlight-menu-button button {
+  background: var(--z-white);
+  color: var(--z-blue);
+}
+
+/* A page that is not there (Starlight's own 404): its words, large, in the page's ink */
+:root[data-has-hero]:not(:has(.z-home)) .hero {
+  display: grid;
+  gap: 1rem;
+  padding-block: clamp(3rem, 10vw, 7rem) 1rem;
+  text-align: start;
+}
+
+:root[data-has-hero]:not(:has(.z-home)) .hero h1 {
+  color: var(--z-blue);
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 350;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+:root[data-has-hero]:not(:has(.z-home)) .hero .tagline {
+  color: var(--z-muted);
+  font-size: 1.15rem;
+}
+
+/* Starlight 0.41 widened the right rail; keep the two-column widths the pages were laid out for. */
 @media (min-width: 72rem) {
   .right-sidebar-container {
     width: calc(
@@ -392,24 +460,21 @@ starlight-toc a[aria-current="true"] {
 
 /* Page title block: section, title, lede */
 .z-title {
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.6rem;
 }
 
 .z-title-section {
   align-items: center;
-  color: var(--z-muted);
+  color: var(--z-blue);
   display: flex;
-  font-family: var(--sl-font-mono);
-  font-size: 0.66rem;
+  font-size: 0.9rem;
   font-weight: 500;
   gap: 0.55rem;
-  letter-spacing: 0.14em;
-  margin: 1rem 0 0.9rem;
-  text-transform: uppercase;
+  margin: 1rem 0 1.1rem;
 }
 
 .z-title-section::before {
-  background: var(--z-rivet);
+  background: currentColor;
   border-radius: 50%;
   content: "";
   height: 0.4rem;
@@ -417,35 +482,45 @@ starlight-toc a[aria-current="true"] {
 }
 
 .z-title h1 {
-  color: var(--z-text);
+  color: var(--z-blue);
   font-size: var(--sl-text-h1);
-  font-weight: 600;
-  letter-spacing: -0.032em;
-  line-height: 1.06;
+  font-weight: 350;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
   margin: 0;
   text-wrap: balance;
 }
 
 .z-title-lede {
   color: var(--z-muted);
-  font-size: 1.1rem;
-  line-height: 1.55;
-  margin: 0.85rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  margin: 1.1rem 0 0;
   max-width: 60ch;
   text-wrap: pretty;
 }
 
 /* Body copy */
 .sl-markdown-content {
-  font-size: 0.97rem;
-  line-height: 1.72;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
-  color: var(--z-text);
+  color: var(--z-blue);
   font-family: var(--sl-font);
-  font-weight: 600;
   text-wrap: balance;
+}
+
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.sl-markdown-content :is(h3, h4):not(:where(.not-content *)) {
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .sl-markdown-content .sl-heading-wrapper {
@@ -454,16 +529,16 @@ starlight-toc a[aria-current="true"] {
 }
 
 .sl-markdown-content .sl-heading-wrapper.level-h2 {
-  letter-spacing: -0.02em;
-  margin-top: 3rem;
+  border-top: 1px solid var(--z-line);
+  margin-top: 3.25rem;
+  padding-top: 2rem;
 }
 
 .sl-markdown-content .sl-heading-wrapper.level-h3 {
-  letter-spacing: -0.01em;
   margin-top: 2.1rem;
 }
 
-/* Heading anchors: a quiet mono "#" in place of the link glyph. */
+/* Heading anchors: a quiet "#" in place of the link glyph. */
 .sl-markdown-content .sl-anchor-link {
   color: var(--z-soft);
   justify-content: center;
@@ -473,7 +548,7 @@ starlight-toc a[aria-current="true"] {
 
 .sl-markdown-content .sl-anchor-link:hover,
 .sl-markdown-content .sl-anchor-link:focus-visible {
-  color: var(--z-text);
+  color: var(--z-blue);
 }
 
 .sl-markdown-content .sl-anchor-icon > svg {
@@ -493,47 +568,59 @@ starlight-toc a[aria-current="true"] {
   color: var(--z-body);
 }
 
+.sl-markdown-content strong:not(:where(.not-content *)) {
+  color: var(--z-deep);
+  font-weight: 560;
+}
+
 .sl-markdown-content li:not(:where(.not-content *))::marker {
   color: var(--z-soft);
 }
 
 .sl-markdown-content a:not([class]):not(:where(.not-content *)) {
-  color: var(--z-text);
+  color: var(--z-blue);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: var(--sl-color-hairline-light);
+  text-decoration-color: var(--z-line-strong);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.24em;
-  transition: text-decoration-color 140ms ease;
+  transition: text-decoration-color 0.25s ease;
 }
 
 .sl-markdown-content a:not([class]):not(:where(.not-content *)):hover {
-  text-decoration-color: var(--z-text);
+  text-decoration-color: var(--z-blue);
 }
 
 .sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
   background: var(--sl-color-bg-inline-code);
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: var(--z-radius-sm);
-  color: var(--z-text);
+  border: 0;
+  border-radius: 0;
+  color: var(--z-deep);
   font-family: var(--sl-font-mono);
-  font-size: 0.84em;
+  font-size: 0.86em;
   font-weight: var(--z-code-weight);
-  padding: 0.1em 0.38em;
+  padding: 0.12em 0.38em;
 }
 
-/* Tables */
+.sl-markdown-content hr:not(:where(.not-content *)) {
+  border-color: var(--z-line);
+}
+
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+  border-inline-start: 2px solid var(--z-blue);
+  color: var(--z-body);
+}
+
+/* Tables: ruled lines, no box */
 .sl-markdown-content table:not(:where(.not-content *)) {
-  border: 1px solid var(--sl-color-hairline);
-  border-collapse: separate;
-  border-radius: var(--z-radius);
-  border-spacing: 0;
-  font-size: 0.9rem;
-  overflow: hidden;
+  border-bottom: 1px solid var(--z-line-strong);
+  border-collapse: collapse;
+  border-top: 1px solid var(--z-line-strong);
+  font-size: 0.92rem;
 }
 
 /* Starlight renders tables as scrollable blocks, so rows only span their content.
-   Where a table fits, lay it out as a real table so the header spans the card. */
+   Where a table fits, lay it out as a real table so the rules run the full width. */
 @media (min-width: 50rem) {
   .sl-markdown-content table:not(:where(.not-content *)) {
     display: table;
@@ -541,22 +628,22 @@ starlight-toc a[aria-current="true"] {
   }
 }
 
-.sl-markdown-content thead tr:first-child th:first-child { border-top-left-radius: calc(var(--z-radius) - 1px); }
-.sl-markdown-content thead tr:first-child th:last-child { border-top-right-radius: calc(var(--z-radius) - 1px); }
-
 .sl-markdown-content th {
-  background: var(--z-panel-soft);
-  color: var(--z-muted);
-  font-family: var(--sl-font-mono);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  background: transparent;
+  color: var(--z-blue);
+  font-size: 0.84rem;
+  font-weight: 560;
+  letter-spacing: -0.005em;
+  text-align: start;
 }
 
 .sl-markdown-content :is(th, td) {
-  border-bottom: 1px solid var(--sl-color-hairline);
-  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--z-line);
+  padding: 0.7rem 0.9rem 0.7rem 0;
+}
+
+.sl-markdown-content thead th {
+  border-bottom-color: var(--z-line-strong);
 }
 
 .sl-markdown-content tr:last-child td {
@@ -567,60 +654,70 @@ starlight-toc a[aria-current="true"] {
   background: transparent;
 }
 
-.sl-markdown-content tbody tr:hover {
-  background: var(--z-zn-soft);
-}
-
-/* Asides: hairline boxes with a stamped label */
+/* Asides: a ruled box with its kind named at the top. A warning is printed the other way round */
 .starlight-aside {
-  --z-aside: var(--z-note);
-  background: var(--z-panel);
-  border: 1px solid var(--sl-color-hairline-light);
-  border-radius: var(--z-radius);
-  padding: 0.95rem 1.1rem;
+  background: transparent;
+  border: 1px solid var(--z-blue);
+  border-radius: 0;
+  color: var(--z-blue);
+  padding: 1rem 1.15rem;
 }
 
-.starlight-aside--tip { --z-aside: var(--z-tip); }
-.starlight-aside--caution { --z-aside: var(--z-caution); }
-.starlight-aside--danger { --z-aside: var(--z-danger); }
+.starlight-aside--caution {
+  box-shadow: inset 0.3rem 0 0 var(--z-blue);
+  padding-inline-start: 1.45rem;
+}
+
+.starlight-aside--danger {
+  background: var(--z-blue);
+  color: var(--z-cream);
+}
 
 .starlight-aside__title {
   align-items: center;
-  color: var(--z-aside);
+  color: inherit;
   display: flex;
-  font-family: var(--sl-font-mono);
-  font-size: 0.66rem;
-  font-weight: 500;
+  font-family: var(--sl-font);
+  font-size: 0.9rem;
+  font-weight: 560;
   gap: 0.55rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  text-transform: none;
 }
 
 .starlight-aside__title::before {
   background: currentColor;
+  border-radius: 50%;
   content: "";
-  height: 0.38rem;
-  transform: rotate(45deg);
-  width: 0.38rem;
+  height: 0.4rem;
+  width: 0.4rem;
 }
 
 .starlight-aside__icon {
   display: none;
 }
 
-.starlight-aside__content {
-  color: var(--z-body);
-  font-size: 0.94rem;
+.starlight-aside__content,
+.starlight-aside__content p,
+.starlight-aside__content li {
+  color: inherit !important;
+  font-size: 0.95rem;
 }
 
-.starlight-aside__content a {
-  color: var(--z-text);
+.starlight-aside__content a,
+.starlight-aside__content strong {
+  color: inherit !important;
 }
 
-/* Code plates. Colours, radius and frame chrome come from styleOverrides in
+.starlight-aside--danger .starlight-aside__content :not(pre) > code {
+  background: color-mix(in oklab, var(--z-cream) 16%, transparent);
+  color: inherit;
+}
+
+/* Code plates. Colours and frame chrome come from styleOverrides in
    astro.config.mjs; this only adjusts the frame headers. */
 .sl-markdown-content .expressive-code {
-  margin-block: 1.35rem;
+  margin-block: 1.5rem;
 }
 
 .expressive-code .frame {
@@ -642,8 +739,8 @@ starlight-toc a[aria-current="true"] {
 }
 
 .expressive-code .frame .header .title {
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
+  font-size: 0.74rem;
+  letter-spacing: 0;
 }
 
 /* Keep the header's bottom rule continuous under the filename tab. */
@@ -652,68 +749,84 @@ starlight-toc a[aria-current="true"] {
   padding-inline: var(--ec-codePadInl);
 }
 
-/* Pagination and page footer */
+/* Pagination: two ruled cells, each printed the other way round under the pointer */
 .pagination-links a {
   background: transparent;
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: var(--z-radius);
+  border: 1px solid var(--z-line-strong);
+  border-radius: 0;
   box-shadow: none;
-  color: var(--z-text);
-  transition: background 140ms ease, border-color 140ms ease;
+  color: var(--z-blue);
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
 }
 
 .pagination-links a:hover {
-  background: var(--z-panel);
-  border-color: var(--sl-color-hairline-light);
+  background: var(--z-blue);
+  border-color: var(--z-blue);
+  color: var(--z-cream);
 }
 
 .pagination-links span {
-  color: var(--z-soft);
-  font-family: var(--sl-font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.pagination-links .link-title {
-  color: var(--z-text);
+  color: inherit;
   font-family: var(--sl-font);
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: 0.84rem;
   letter-spacing: 0;
+  opacity: 0.7;
   text-transform: none;
 }
 
-.meta,
-.sl-link-button,
-.sl-badge {
-  font-family: var(--sl-font-mono);
+.pagination-links .link-title {
+  color: inherit;
+  font-family: var(--sl-font);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  opacity: 1;
+}
+
+.meta {
+  color: var(--z-muted);
+  font-size: 0.84rem;
+}
+
+.meta a {
+  color: var(--z-blue);
+}
+
+/* Buttons: plain rectangles, with a second outline that slides out from under them */
+.sl-link-button {
+  border-radius: 0;
+  font-family: var(--sl-font);
+  font-weight: 500;
 }
 
 .sl-badge {
-  border-radius: var(--z-radius-sm);
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  color: var(--z-blue);
+  font-family: var(--sl-font);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .z-doc-footer {
   align-items: center;
-  border-top: 1px solid var(--sl-color-hairline);
-  color: var(--z-soft);
+  border-top: 1px solid var(--z-line);
+  color: var(--z-muted);
   display: flex;
   flex-wrap: wrap;
-  font-family: var(--sl-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   gap: 12px;
   justify-content: space-between;
   margin-top: 48px;
   padding-top: 20px;
 }
 
-.z-doc-footer nav { display: flex; gap: 1rem; }
-.z-doc-footer-element { color: var(--z-muted); margin-right: 0.9rem; padding-right: 0.9rem; border-right: 1px solid var(--sl-color-hairline-light); }
-.z-doc-footer a { color: inherit; text-decoration: none; }
-.z-doc-footer a:hover { color: var(--z-text); }
+.z-doc-footer nav { display: flex; gap: 1.25rem; }
+.z-doc-footer-element { border-right: 1px solid var(--z-line-strong); color: var(--z-blue); font-family: var(--sl-font-mono); font-size: 0.74rem; margin-right: 0.9rem; padding-right: 0.9rem; }
+.z-doc-footer a { color: inherit; text-decoration: none; transition: color 0.25s ease; }
+.z-doc-footer a:hover { color: var(--z-blue); }
 
 /* ------------------------------------------------------------------ */
 /* Homepage: sections live in src/components/home/*.astro              */
@@ -729,14 +842,106 @@ main > .hero,
   max-width: 74rem;
 }
 
+/* The homepage runs edge to edge under the bar: its first and last sections are full-width bands, and the panel
+   Starlight keeps for its own hero, which this page does not use, takes no room */
+.content-panel:has(.z-home) {
+  border: 0;
+  padding-block: 0;
+}
+
+.content-panel:has(.z-home) .sl-markdown-content {
+  margin-top: 0;
+}
+
+:root:has(.z-home) .content-panel:not(:has(.z-home)) {
+  display: none;
+}
+
 .z-home {
   display: grid;
   gap: clamp(5rem, 10vw, 8rem);
-  padding-bottom: 2rem;
+}
+
+/* Nothing follows the homepage's own foot: the page ends on its cobalt */
+main:has(.z-home) {
+  padding-bottom: 0;
+}
+
+:root:has(.z-home) .main-frame footer:not(.foot),
+:root:has(.z-home) .content-panel:has(.z-home) + * {
+  display: none;
 }
 
 .z-home > * {
   margin: 0 !important;
+}
+
+/* The small line over a section's heading: its subject, with a dot before it, as on the docs pages */
+.z-home p.kicker {
+  align-items: center;
+  color: var(--z-blue);
+  display: flex;
+  font: 500 0.9rem/1 var(--sl-font);
+  gap: 0.55rem;
+  letter-spacing: 0;
+  margin-bottom: 1.2rem;
+}
+
+.z-home p.kicker::before {
+  background: currentColor;
+  border-radius: 50%;
+  content: "";
+  height: 0.4rem;
+  width: 0.4rem;
+}
+
+/* A band as wide as the window, whatever the width of the column it sits in */
+.z-band {
+  margin-inline: calc(50% - 50vw) !important;
+  width: 100vw;
+}
+
+/* The homepage's buttons, shared by its sections */
+.z-btn {
+  align-items: center;
+  background: var(--z-blue);
+  color: var(--z-white);
+  display: inline-flex;
+  font: 500 0.9rem/1 var(--sl-font);
+  gap: 0.55rem;
+  height: 2.75rem;
+  letter-spacing: -0.005em;
+  padding: 0 1.4rem;
+  position: relative;
+  text-decoration: none;
+  transition: transform 0.35s var(--z-out);
+  white-space: nowrap;
+}
+
+.z-btn::after {
+  border: 1px solid var(--z-frame, var(--z-blue));
+  content: "";
+  inset: 0;
+  position: absolute;
+  transition: transform 0.35s var(--z-out);
+  z-index: -1;
+}
+
+@media (hover: hover) {
+  .z-btn:hover { transform: translate(-2px, -2px); }
+  .z-btn:hover::after { transform: translate(5px, 5px); }
+}
+
+.z-btn:active,
+.z-btn:active::after {
+  transform: none;
+}
+
+.z-btn-line {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--z-blue);
+  color: var(--z-blue);
+  --z-frame: color-mix(in oklab, var(--z-blue) 45%, transparent);
 }
 
 @media (max-width: 50rem) {

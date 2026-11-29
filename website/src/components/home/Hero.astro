@@ -47,11 +47,13 @@ const tokenize = (line: string): [string, string][] => {
 const lines = source.split("\n").map(tokenize);
 ---
 
-<section class="lead">
-  <div class="intro">
-    <p class="meta">
+<section class="lead z-band" data-sky>
+  <div class="words">
+    <p class="facts">
       <span class="tile" aria-hidden="true"><b>30</b>Zn</span>
-      <span>v{version}</span><i></i><span>MIT</span><i></i><span>Go 1.25+</span>
+      <span>v{version}</span>
+      <span>MIT</span>
+      <span>Go 1.25+</span>
     </p>
     <h1>Galvanize <code>net/http</code>.</h1>
     <p class="lede">
@@ -59,8 +61,8 @@ const lines = source.split("\n").map(tokenize);
       applied as a thin coat over the standard library you already trust.
     </p>
     <div class="actions">
-      <a class="btn primary" href="/guide/quickstart/">Get started</a>
-      <a class="btn" href="https://github.com/0mjs/zinc">GitHub</a>
+      <a class="z-btn light" href="/guide/quickstart/">Get started</a>
+      <a class="z-btn deep" href="https://github.com/0mjs/zinc">GitHub</a>
     </div>
     <button class="install" type="button" data-copy="go get github.com/0mjs/zinc">
       <span class="prompt">$</span>
@@ -68,10 +70,15 @@ const lines = source.split("\n").map(tokenize);
       <span class="copy" data-copy-label>Copy</span>
     </button>
   </div>
+  <!-- The ground: an ellipse far wider than the page, whose top edge is the horizon. Three galvanised things take
+       turns standing on it, printed in dots (src/lib/stipple.ts): a bucket, a watering can, and a nut and bolt -->
+  <div class="ground" aria-hidden="true"></div>
+  <canvas class="dots" aria-hidden="true" data-pictures="/hero/bucket.webp,/hero/can.webp,/hero/bolt.webp"></canvas>
+</section>
 
+<section class="first">
   <div class="demo" data-demo data-exchanges={JSON.stringify(exchanges)}>
     <div class="d-head">
-      <span class="d-dots" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="d-file">main.go</span>
     </div>
 
@@ -107,6 +114,35 @@ const lines = source.split("\n").map(tokenize);
 </section>
 
 <script>
+  import { createStipple } from "../../lib/stipple";
+
+  // The sky's foot: the ground, and a picture standing on its horizon, printed in dots. While the sky is under the
+  // top bar the bar is sky too; once the page has moved on, data-ground hands it back to the page's own colours.
+  const stage = document.querySelector<HTMLElement>(".lead[data-sky]");
+  const canvas = stage?.querySelector<HTMLCanvasElement>("canvas.dots");
+  const ground = stage?.querySelector<HTMLElement>(".ground");
+  if (stage && canvas && ground) {
+    const pictures = (canvas.dataset.pictures || "").split(",").filter(Boolean);
+    const dots = createStipple(canvas, ground, stage, { ink: "#1b46c6", light: "#f3e9d2", size: 0.82 });
+    dots.show([pictures[0]]);
+    // The next thing takes its turn every nine seconds, while the sky is on screen and the tab is in front
+    if (pictures.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let turn = 0;
+      let seen = true;
+      new IntersectionObserver((entries) => (seen = entries[0].isIntersecting)).observe(stage);
+      setInterval(() => {
+        if (!seen || document.visibilityState !== "visible") return;
+        turn = (turn + 1) % pictures.length;
+        dots.show([pictures[turn]]);
+      }, 9000);
+    }
+    const root = document.documentElement;
+    const bar = () => root.toggleAttribute("data-ground", stage.getBoundingClientRect().bottom < 64);
+    bar();
+    addEventListener("scroll", bar, { passive: true });
+    addEventListener("resize", bar);
+  }
+
   document.querySelectorAll<HTMLButtonElement>(".lead .install").forEach((button) => {
     button.addEventListener("click", async () => {
       const label = button.querySelector("[data-copy-label]");
@@ -192,133 +228,139 @@ const lines = source.split("\n").map(tokenize);
 </script>
 
 <style>
+  /* The sky: cobalt, with the words in the middle of it and a cream ground curving up from below */
   .lead {
-    display: grid;
-    gap: clamp(2.5rem, 6vw, 5rem);
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    --ground: 18rem;
+    --poke: 8.5rem;
+    background: var(--z-blue);
+    color: var(--z-white);
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--sl-nav-height));
+    overflow: hidden;
+    position: relative;
+  }
+  .words {
     align-items: center;
-    padding-block: clamp(2rem, 6vw, 4.5rem) 1rem;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 1.25rem calc(var(--ground) + var(--poke));
+    position: relative;
+    text-align: center;
+    z-index: 2;
+  }
+  .ground {
+    background: var(--z-cream);
+    border-radius: 50%;
+    height: clamp(28rem, 72vw, 70rem);
+    left: 50%;
+    position: absolute;
+    top: calc(100% - var(--ground));
+    translate: -50% 0;
+    width: 170%;
+  }
+  .dots {
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+    z-index: 1;
   }
 
-  .meta {
+  .facts {
     align-items: center;
-    color: var(--z-muted);
     display: flex;
     flex-wrap: wrap;
-    font: 500 0.72rem/1 var(--sl-font-mono);
-    gap: 0.7rem;
-    letter-spacing: 0.04em;
-    margin: 0 0 1.6rem;
+    font-size: 0.875rem;
+    gap: 0.4rem 1.1rem;
+    justify-content: center;
+    margin: 0 0 1.5rem;
   }
-
-  .meta i {
-    background: var(--sl-color-hairline-light);
-    height: 0.9rem;
-    width: 1px;
+  .facts span:not(.tile) {
+    opacity: 0.78;
   }
-
   .tile {
-    background: #c9ced3 url("/zn-spangle-hd.webp") center / cover;
-    border-radius: 4px;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 0 1px var(--sl-color-hairline-light);
-    color: #1e2226;
+    background: var(--z-white);
+    color: var(--z-blue);
     display: grid;
-    font: 400 0.95rem/1 var(--z-font-display);
-    height: 2.6rem;
-    margin-right: 0.35rem;
+    font: 560 0.95rem/1 var(--sl-font);
+    height: 2.5rem;
+    letter-spacing: -0.03em;
+    padding-bottom: 0.4rem;
     place-items: end center;
-    padding-bottom: 0.45rem;
     position: relative;
-    width: 2.6rem;
+    width: 2.5rem;
   }
-
   .tile b {
     font: 500 0.5rem/1 var(--sl-font-mono);
     left: 0.3rem;
+    letter-spacing: 0;
+    opacity: 0.8;
     position: absolute;
-    top: 0.25rem;
+    top: 0.28rem;
   }
 
-  /* One colour, a calmer size. net/http is set as code because it is code. */
+  /* net/http is set as code because it is code. */
   h1 {
-    color: var(--z-text);
-    font: 600 clamp(2.3rem, 4.2vw, 3.25rem) / 1.05 var(--sl-font);
-    letter-spacing: -0.042em;
+    color: inherit;
+    font: 350 clamp(2.6rem, 6.2vw, 5.4rem) / 1.02 var(--sl-font);
+    letter-spacing: -0.047em;
     margin: 0;
     text-wrap: balance;
   }
-
   h1 code {
     background: none;
     border: 0;
     color: inherit;
-    font: 500 0.9em / 1 var(--sl-font-mono);
-    letter-spacing: -0.045em;
+    font: 400 0.84em / 1 var(--sl-font-mono);
+    letter-spacing: -0.06em;
     padding: 0;
   }
-
   .lede {
-    color: var(--z-muted);
-    font-size: 1.08rem;
-    line-height: 1.6;
-    margin: 1.25rem 0 1.9rem;
-    max-width: 46ch;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    margin: 1.4rem 0 1.8rem;
+    max-width: 40rem;
+    opacity: 0.84;
     text-wrap: pretty;
   }
-
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.85rem;
+    justify-content: center;
   }
-
-  .btn {
-    align-items: center;
-    border: 1px solid var(--sl-color-hairline-light);
-    border-radius: var(--z-radius);
-    color: var(--z-text);
-    display: inline-flex;
-    font-size: 0.92rem;
-    font-weight: 600;
-    min-height: 2.75rem;
-    padding: 0 1.25rem;
-    text-decoration: none;
-    transition: background 140ms ease, border-color 140ms ease;
+  .z-btn.light {
+    background: var(--z-white);
+    color: var(--z-blue);
+    --z-frame: var(--z-white);
   }
-
-  .btn:hover {
-    background: var(--z-zn-soft);
-    border-color: var(--z-muted);
+  .z-btn.deep {
+    background: var(--z-deep);
+    color: var(--z-white);
+    --z-frame: color-mix(in oklab, var(--z-white) 55%, transparent);
   }
-
-  .btn.primary {
-    background: var(--z-text);
-    border-color: var(--z-text);
-    color: var(--sl-color-bg);
-  }
-
-  .btn.primary:hover {
-    background: var(--z-zn);
-    border-color: var(--z-zn);
-  }
-
   .install {
     align-items: center;
     background: transparent;
     border: 0;
-    border-top: 1px solid var(--sl-color-hairline);
-    color: var(--z-body);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--z-white) 34%, transparent);
+    color: inherit;
     cursor: pointer;
     display: flex;
-    font: 400 0.82rem/1 var(--sl-font-mono);
-    gap: 0.7rem;
-    margin-top: 2rem;
-    max-width: 30rem;
-    padding: 1.1rem 0 0;
+    font: 400 0.84rem/1 var(--sl-font-mono);
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+    padding: 0.85rem 1rem;
     text-align: left;
-    width: 100%;
+    transition: box-shadow 0.3s ease;
   }
-
+  .install:hover {
+    box-shadow: inset 0 0 0 1px var(--z-white);
+  }
   .install code {
     background: none;
     border: 0;
@@ -326,86 +368,67 @@ const lines = source.split("\n").map(tokenize);
     font: inherit;
     padding: 0;
   }
-
-  .install .prompt,
-  .install .copy {
-    color: var(--z-soft);
+  .install .prompt {
+    opacity: 0.6;
   }
-
   .install .copy {
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    margin-left: auto;
-    text-transform: uppercase;
+    font: 500 0.78rem/1 var(--sl-font);
+    margin-left: 0.6rem;
+    opacity: 0.7;
   }
-
   .install:hover .copy {
-    color: var(--z-text);
+    opacity: 1;
   }
 
-  /* The demo: an editor and a terminal, on the dark plate the code blocks use. */
+  /* The demo, on the ground under the horizon: an editor and a terminal, on the cobalt plate the code blocks use */
+  .first {
+    display: grid;
+    justify-items: center;
+    margin-top: calc(-1 * clamp(2rem, 5vw, 4rem)) !important;
+  }
   .demo {
-    --rule: #1f242a; /* the plate is dark in both themes, so its rules are fixed too */
+    --rule: var(--z-plate-line);
     background: var(--z-plate);
-    border: 1px solid var(--rule);
-    border-radius: 10px;
     color: var(--z-plate-ink);
     font-family: var(--sl-font-mono);
+    max-width: 46rem;
     min-width: 0;
     overflow: hidden;
+    width: 100%;
   }
-
   .d-head {
     align-items: center;
-    background: var(--z-plate-bar);
     border-bottom: 1px solid var(--rule);
     display: flex;
     gap: 0.9rem;
-    padding: 0.65rem 1rem;
+    padding: 0.7rem 1.15rem;
   }
-
-  .d-dots {
-    display: flex;
-    gap: 0.35rem;
-  }
-
-  .d-dots i {
-    background: #2a3038;
-    border-radius: 50%;
-    height: 0.55rem;
-    width: 0.55rem;
-  }
-
   .d-file {
     color: var(--z-plate-mute);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
   }
-
   .d-code {
     background: transparent;
     border: 0;
     border-radius: 0;
     counter-reset: line;
-    font: var(--z-code-weight) 0.78rem/1.7 var(--sl-font-mono);
+    font: var(--z-code-weight) 0.82rem/1.7 var(--sl-font-mono);
     margin: 0;
     overflow-x: auto;
-    padding: 0.85rem 0;
+    padding: 0.95rem 0;
   }
-
   .d-code code {
     display: grid;
   }
-
   .d-code .line {
     border-left: 2px solid transparent;
-    padding: 0 1rem 0 0.8rem;
+    padding: 0 1.15rem 0 0.95rem;
     tab-size: 2;
     transition: background-color 220ms ease, border-color 220ms ease;
     white-space: pre;
   }
-
   .d-code .line::before {
-    color: #3b434d;
+    color: color-mix(in oklab, var(--z-cream) 42%, var(--z-blue));
     content: counter(line);
     counter-increment: line;
     display: inline-block;
@@ -413,107 +436,88 @@ const lines = source.split("\n").map(tokenize);
     text-align: right;
     width: 1.2rem;
   }
-
   /* The line that answered the current request. */
   .d-code .line[data-hit] {
-    background: rgba(136, 192, 208, 0.08);
-    border-left-color: var(--z-code-fn);
+    background: color-mix(in oklab, var(--z-white) 13%, transparent);
+    border-left-color: var(--z-white);
   }
-
-  .d-code :global(.t-id) { color: #d8dee9; }
-  .d-code :global(.t-kw) { color: var(--z-code-kw); }
+  .d-code :global(.t-id) { color: var(--z-plate-ink); }
+  .d-code :global(.t-kw) { color: var(--z-code-kw); font-weight: 600; }
   .d-code :global(.t-fn) { color: var(--z-code-fn); }
   .d-code :global(.t-ty) { color: var(--z-code-type); }
   .d-code :global(.t-str) { color: var(--z-code-str); }
   .d-code :global(.t-num) { color: var(--z-code-num); }
-  .d-code :global(.t-pn) { color: #7d889a; }
-  .d-code :global(.t-cm) { color: #6c788e; }
+  .d-code :global(.t-pn) { color: #b4bfe4; }
+  .d-code :global(.t-cm) { color: var(--z-plate-mute); }
 
+  /* The terminal is the deeper blue */
   .d-term {
-    background: #0a0c0f;
-    border-top: 1px solid var(--rule);
+    background: var(--z-deep);
   }
-
   .d-bar {
     align-items: center;
     color: var(--z-plate-mute);
     display: flex;
-    font-size: 0.68rem;
+    font-size: 0.74rem;
     justify-content: space-between;
-    padding: 0.55rem 1rem 0;
+    padding: 0.7rem 1.15rem 0;
   }
-
   .d-steps {
     display: flex;
     gap: 0.3rem;
   }
-
   .d-steps i {
-    background: #2a3038;
-    border-radius: 999px;
-    height: 0.25rem;
+    background: color-mix(in oklab, var(--z-white) 30%, transparent);
+    height: 2px;
     transition: background-color 200ms ease, width 200ms ease;
-    width: 0.5rem;
+    width: 0.6rem;
   }
-
   .d-steps i[data-on] {
-    background: var(--z-code-fn);
-    width: 1rem;
+    background: var(--z-white);
+    width: 1.2rem;
   }
-
   .d-screen {
     display: grid;
-    padding: 0.6rem 1rem 0.95rem;
+    padding: 0.6rem 1.15rem 1.05rem;
   }
-
   .d-run {
-    font-size: 0.76rem;
+    font-size: 0.8rem;
     grid-area: 1 / 1;
     line-height: 1.6;
     min-width: 0;
   }
-
   .d-run p {
     margin: 0;
     overflow-wrap: anywhere;
   }
-
   .ghost {
     visibility: hidden;
   }
-
   .cmd {
-    color: #eceff4;
+    color: var(--z-white);
   }
-
   .prompt {
     color: var(--z-plate-mute);
   }
-
   .status {
     font-weight: 600;
     margin-top: 0.5rem !important;
   }
-
   .d-run[data-code^="2"] .status {
+    color: var(--z-white);
+  }
+  .d-run[data-code^="4"] .status {
     color: var(--z-code-str);
   }
-
-  .d-run[data-code^="4"] .status {
-    color: #d08770;
-  }
-
   .hdr {
     color: var(--z-plate-mute);
   }
-
   .body {
-    color: #d8dee9;
+    color: var(--z-plate-ink);
     margin-top: 0.35rem !important;
   }
-
   .caret {
-    background: var(--z-code-fn);
+    background: var(--z-white);
     display: inline-block;
     height: 0.95em;
     margin-left: 2px;
@@ -527,60 +531,54 @@ const lines = source.split("\n").map(tokenize);
     opacity: 0;
     transform: translateY(4px);
   }
-
   /* A new request clears the old response at once; only the reveal fades. */
   .d-run[data-animated] [data-out][data-shown] {
     opacity: 1;
     transform: none;
     transition: opacity 260ms ease, transform 260ms ease;
   }
-
   .d-run[data-animated] .caret {
     animation: blink 1s steps(1) infinite;
   }
-
   .d-run[data-animated][data-done] .caret {
     visibility: hidden;
   }
-
   @keyframes blink {
     50% {
       opacity: 0;
     }
   }
 
-  @media (max-width: 60rem) {
+  @media (max-width: 47.99rem) {
     .lead {
-      grid-template-columns: minmax(0, 1fr);
+      --ground: 14.5rem;
+      --poke: 5.5rem;
+    }
+    .lede {
+      font-size: 1.0625rem;
     }
   }
-
   /* On phones, shrink the demo so the longest line and header fit. */
   @media (max-width: 30rem) {
     .d-code {
       font-size: 0.64rem;
     }
-
     .d-code .line {
       padding: 0 0.35rem 0 0.35rem;
     }
-
     .d-code .line::before {
       margin-right: 0.6rem;
       width: 0.9rem;
     }
-
     .d-run {
       font-size: 0.66rem;
     }
   }
-
   @media (prefers-reduced-motion: reduce) {
     .d-code .line,
     .d-steps i {
       transition: none;
     }
-
     .caret {
       display: none;
     }

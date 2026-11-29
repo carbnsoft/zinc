@@ -1,6 +1,6 @@
-// Renders the legacy Zinc spangle texture for older dashboards, plus favicons
-// from the higher-definition site texture. Output is deterministic for these
-// sources, so re-running the script only changes files when a source changes.
+// Renders the site's favicons, the element tile in the site's cobalt with white
+// lettering, and the legacy Zinc spangle texture for older benchmark dashboards.
+// Output is deterministic, so re-running the script changes nothing.
 //
 //   node scripts/build-brand.mjs
 
@@ -44,20 +44,23 @@ function spangle(size, grains = 9, seed = 30) {
   return sharp(px, { raw: { width: size, height: size, channels: 3 } });
 }
 
-function label(size) {
-  const sym = Math.round(size * 0.42);
-  const num = Math.round(size * 0.2);
+// The element tile: number 30 and symbol Zn, white on the site's cobalt. The
+// browser tab's icon has rounded corners; the touch icon is a full square,
+// because the system rounds it.
+function tile(size, radius) {
+  const sym = Math.round(size * 0.44);
+  const num = Math.round(size * 0.19);
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
-  <text x="${size * 0.1}" y="${size * 0.24}" font-family="Menlo, monospace" font-size="${num}" fill="#2b3035">30</text>
-  <text x="${size / 2}" y="${size * 0.84}" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="${sym}" letter-spacing="-1" fill="#1e2226">Zn</text>
+  <rect width="${size}" height="${size}" rx="${size * radius}" fill="#1b46c6"/>
+  <text x="${size * 0.13}" y="${size * 0.27}" font-family="Menlo, monospace" font-size="${num}" fill="#ffffff" fill-opacity="0.8">30</text>
+  <text x="${size / 2}" y="${size * 0.82}" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="${sym}" letter-spacing="-1" fill="#ffffff">Zn</text>
 </svg>`);
 }
 
 await spangle(256).png().toFile(out("zn-spangle.png"));
 
-for (const [name, size] of [["favicon.png", 64], ["apple-touch-icon.png", 180]]) {
-  const base = await sharp(out("zn-spangle-hd.webp")).resize(size, size).png().toBuffer();
-  await sharp(base).composite([{ input: label(size) }]).png().toFile(out(name));
+for (const [name, size, radius] of [["favicon.png", 64, 0.2], ["apple-touch-icon.png", 180, 0]]) {
+  await sharp(tile(size, radius)).png().toFile(out(name));
 }
 
 console.log("brand assets written to public/");

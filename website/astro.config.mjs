@@ -4,16 +4,19 @@ import { ExpressiveCodeTheme } from "@astrojs/starlight/expressive-code";
 import { readFileSync } from "node:fs";
 import { sidebar } from "./src/sidebar.mjs";
 
-const zincFrost = ExpressiveCodeTheme.fromJSONString(
-  readFileSync(new URL("./src/themes/zinc-frost.json", import.meta.url), "utf-8"),
+const carbonBlue = ExpressiveCodeTheme.fromJSONString(
+  readFileSync(new URL("./src/themes/carbon-blue.json", import.meta.url), "utf-8"),
 );
 
-// Code frames are dark plates in both site themes.
+// The site is a two-colour print, cobalt and cream (the same as carbonsoft.sh). Code frames are cobalt plates
+// with cream type; `line` and `mute` are cream thinned into the cobalt.
 const plate = {
-  bg: "#0f1215",
-  bar: "#13161a",
-  line: "#1f242a",
-  mute: "#7d889a",
+  bg: "#1b46c6",
+  bar: "#1b46c6",
+  line: "#4b6ac9",
+  mute: "#a3b0de",
+  ink: "#f3e9d2",
+  light: "#fbf8ef",
 };
 
 export default defineConfig({
@@ -51,8 +54,8 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Zinc",
-      favicon: "/favicon.png?v=20260923",
-      customCss: ["./src/styles/zinc.css"],
+      favicon: "/favicon.png?v=20261129",
+      customCss: ["@fontsource-variable/geist", "@fontsource-variable/geist-mono", "./src/styles/zinc.css"],
       editLink: {
         baseUrl: "https://github.com/0mjs/zinc/edit/dev/website/",
       },
@@ -66,56 +69,43 @@ export default defineConfig({
       ],
       components: {
         Footer: "./src/components/Footer.astro",
+        ThemeSelect: "./src/components/ThemeSelect.astro",
         SiteTitle: "./src/components/SiteTitle.astro",
         PageTitle: "./src/components/PageTitle.astro",
       },
       head: [
         {
+          // One scheme only: whatever was chosen on an earlier visit, the page is the light print.
           tag: "script",
           content:
-            "try{if(!localStorage.getItem('starlight-theme')){localStorage.setItem('starlight-theme','dark');document.documentElement.dataset.theme='dark';}}catch(e){document.documentElement.dataset.theme='dark';}",
+            "try{localStorage.setItem('starlight-theme','light')}catch(e){}document.documentElement.dataset.theme='light';",
         },
         {
-          tag: "link",
-          attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" },
+          tag: "meta",
+          attrs: { name: "theme-color", content: "#1b46c6" },
         },
         {
           tag: "link",
           attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         },
-        {
-          tag: "link",
-          attrs: {
-            rel: "preconnect",
-            href: "https://fonts.gstatic.com",
-            crossorigin: true,
-          },
-        },
-        {
-          tag: "link",
-          attrs: {
-            rel: "stylesheet",
-            href: "https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap",
-          },
-        },
       ],
       sidebar,
       expressiveCode: {
-        themes: [zincFrost],
+        themes: [carbonBlue],
         useStarlightDarkModeSwitch: false,
         useStarlightUiThemeColors: false,
         styleOverrides: {
-          borderRadius: "6px",
+          borderRadius: "0px",
           borderColor: plate.line,
           codeFontFamily: "var(--sl-font-mono)",
           codeFontSize: "0.8rem",
-          codeFontWeight: "500",
+          codeFontWeight: "450",
           codeLineHeight: "1.7",
           codePaddingBlock: "1rem",
           codePaddingInline: "1.15rem",
           uiFontFamily: "var(--sl-font-mono)",
-          scrollbarThumbColor: "#2c323a",
-          scrollbarThumbHoverColor: "#3a414b",
+          scrollbarThumbColor: plate.line,
+          scrollbarThumbHoverColor: plate.mute,
           frames: {
             frameBoxShadowCssValue: "none",
             editorBackground: plate.bg,
@@ -123,7 +113,7 @@ export default defineConfig({
             editorTabBarBorderColor: "transparent",
             editorTabBarBorderBottomColor: plate.line,
             editorActiveTabBackground: plate.bar,
-            editorActiveTabForeground: "#aeb8c6",
+            editorActiveTabForeground: plate.ink,
             editorActiveTabBorderColor: "transparent",
             editorActiveTabIndicatorTopColor: "transparent",
             editorActiveTabIndicatorBottomColor: "transparent",
@@ -132,13 +122,13 @@ export default defineConfig({
             terminalTitlebarBackground: plate.bar,
             terminalTitlebarForeground: plate.mute,
             terminalTitlebarBorderBottomColor: plate.line,
-            terminalTitlebarDotsForeground: "#aeb8c6",
+            terminalTitlebarDotsForeground: plate.ink,
             terminalTitlebarDotsOpacity: "1",
-            inlineButtonBackground: "#d8dee9",
-            inlineButtonForeground: "#aeb8c6",
+            inlineButtonBackground: plate.light,
+            inlineButtonForeground: plate.ink,
             inlineButtonBorder: plate.line,
             inlineButtonBorderOpacity: "1",
-            tooltipSuccessBackground: "#d8dee9",
+            tooltipSuccessBackground: plate.light,
             tooltipSuccessForeground: plate.bg,
           },
         },

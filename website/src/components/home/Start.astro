@@ -31,7 +31,9 @@ const year = new Date().getFullYear();
   </nav>
 </section>
 
-<footer class="foot">
+<footer class="foot z-band">
+  <div class="foot-edge" aria-hidden="true"></div>
+  <div class="foot-in">
   <div class="brand">
     <span class="wordmark">Zinc</span>
     <p>Zn · 30 · 65.38<br />Maintained by Carbon Software Ltd.<br />© 2024–{year} Matt J. Stevenson and contributors</p>
@@ -56,141 +58,186 @@ const year = new Date().getFullYear();
     <a href="/extra/benchmarks/">Benchmarks</a>
     <a href="https://github.com/0mjs/zinc/blob/dev/LICENSE">MIT License</a>
   </div>
+  </div>
 </footer>
 
 <style>
+  /* The ways in: a heading, and four rows that each print the other way round under the pointer */
   .start {
-    border: 1px solid var(--sl-color-hairline-light);
-    border-radius: 12px;
     display: grid;
-    gap: 2rem;
+    gap: clamp(2rem, 5vw, 4rem);
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    padding: clamp(1.5rem, 4vw, 2.75rem);
   }
 
   h2 {
     color: var(--z-text);
-    font: 600 clamp(1.9rem, 3.4vw, 2.6rem) / 1.08 var(--sl-font);
-    letter-spacing: -0.035em;
+    font: 380 clamp(2.1rem, 4.2vw, 3.4rem) / 1.03 var(--sl-font);
+    letter-spacing: -0.045em;
     margin: 0 0 1rem;
     text-wrap: balance;
   }
 
   .cta p {
     color: var(--z-muted);
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 1.05rem;
+    line-height: 1.55;
     margin: 0;
-    max-width: 34ch;
+    max-width: 30ch;
   }
 
   .paths {
+    border-bottom: 1px solid var(--z-line-strong);
     display: grid;
-    gap: 0.5rem;
   }
 
   .paths a {
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: 8px;
-    color: var(--z-text);
+    border-top: 1px solid var(--z-line-strong);
+    color: var(--z-blue);
     display: grid;
     gap: 0.3rem;
-    padding: 1rem 1.15rem;
+    padding: 1.15rem 3rem 1.2rem 1.15rem;
     position: relative;
     text-decoration: none;
-    transition: border-color 140ms ease, background 140ms ease;
+    transition: background-color 0.4s ease, color 0.4s ease;
   }
 
   .paths a::after {
-    color: var(--z-soft);
-    content: "→";
+    content: "↗";
+    font-size: 1rem;
+    opacity: 0;
     position: absolute;
     right: 1.15rem;
     top: 50%;
-    transform: translateY(-50%);
-    transition: transform 140ms ease, color 140ms ease;
+    transform: translate(-6px, calc(-50% + 6px));
+    transition: opacity 0.35s ease, transform 0.5s var(--z-out);
   }
 
-  .paths a:hover {
-    background: var(--z-zn-soft);
-    border-color: var(--sl-color-hairline-light);
+  .paths a:hover,
+  .paths a:focus-visible {
+    background: var(--z-blue);
+    color: var(--z-cream);
   }
 
-  .paths a:hover::after {
-    color: var(--z-text);
-    transform: translate(3px, -50%);
+  .paths a:hover::after,
+  .paths a:focus-visible::after {
+    opacity: 1;
+    transform: translate(0, -50%);
   }
 
   .label {
-    color: var(--z-muted);
-    font: 500 0.7rem/1 var(--sl-font-mono);
+    font-size: 0.84rem;
+    opacity: 0.7;
   }
 
-  .paths strong {
-    font-size: 1rem;
-    font-weight: 600;
+  strong {
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
   }
 
   .desc {
-    color: var(--z-muted);
-    font-size: 0.86rem;
+    font-size: 0.92rem;
+    opacity: 0.78;
   }
 
   .desc code {
-    font: 400 0.9em var(--sl-font-mono);
+    background: none;
+    color: inherit;
+    font: 450 0.9em var(--sl-font-mono);
+    padding: 0;
   }
 
+  /* The foot: the ground curves away into cobalt again, as it does at the foot of carbonsoft.sh */
   .foot {
-    border-top: 1px solid var(--sl-color-hairline);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem 4rem;
-    margin-top: 4.5rem;
-    padding-top: 2.25rem;
+    background: var(--z-blue);
+    color: var(--z-cream);
+    overflow: hidden;
+    padding: 10rem max(1.5rem, calc(50vw - 37rem + 1rem)) 2.5rem;
+    position: relative;
   }
 
-  .brand {
-    flex: 1 1 14rem;
+  .foot-edge {
+    background: var(--z-cream);
+    border-radius: 50%;
+    bottom: calc(100% - 6rem);
+    height: clamp(28rem, 72vw, 70rem);
+    left: 50%;
+    position: absolute;
+    translate: -50% 0;
+    width: 170%;
+  }
+
+  .foot-in {
+    display: grid;
+    gap: 2.5rem 3rem;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 0.6fr));
+    position: relative;
   }
 
   .wordmark {
-    color: var(--z-text);
-    font: 400 0.8rem/1 var(--z-font-display);
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
+    font: 560 1.05rem/1 var(--sl-font);
+    letter-spacing: -0.02em;
   }
 
   .brand p {
-    color: var(--z-soft);
-    font: 400 0.74rem/1.7 var(--sl-font-mono);
-    margin: 0.9rem 0 0;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    margin: 1rem 0 0;
+    opacity: 0.7;
   }
 
   .col {
     display: grid;
-    gap: 0.5rem;
     align-content: start;
+    gap: 0.6rem;
   }
 
   .col h3 {
-    color: var(--z-muted);
-    font: 500 0.72rem/1 var(--sl-font-mono);
-    margin: 0 0 0.3rem;
+    color: inherit;
+    font: 560 0.84rem/1 var(--sl-font);
+    letter-spacing: -0.005em;
+    margin: 0 0 0.4rem;
   }
 
   .col a {
-    color: var(--z-body);
-    font-size: 0.875rem;
+    color: inherit;
+    font-size: 0.9rem;
+    opacity: 0.74;
     text-decoration: none;
+    transition: opacity 0.25s ease;
   }
 
   .col a:hover {
-    color: var(--z-text);
+    opacity: 1;
   }
 
-  @media (max-width: 60rem) {
+  @media (max-width: 50rem) {
     .start {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .foot {
+      padding-top: 7.5rem;
+    }
+
+    .foot-edge {
+      bottom: calc(100% - 4rem);
+    }
+
+    .foot-in {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .paths a,
+    .paths a::after {
+      transition: none;
     }
   }
 </style>
