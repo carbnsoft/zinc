@@ -8,13 +8,15 @@ npm run dev
 ```
 
 The local site runs at <http://localhost:4321>. Documentation lives in
-`src/content/docs`, the homepage lives in `src/components/HomeHero.astro`, and
-the sidebar is configured in `astro.config.mjs`.
+`src/content/docs`, the homepage's sections live in `src/components/home`, and
+the sidebar is configured in `src/sidebar.mjs`.
 
-The theme lives in `src/styles/zinc.css`, and code blocks use the Nord-derived
-`src/themes/zinc-frost.json` theme. The high-resolution Zinc textures live in
-`public/`; run `npm run build:brand` to rebuild the favicons and legacy spangle
-texture used by older benchmark dashboards.
+The site is a two-colour print, cobalt `#1b46c6` and cream `#f3e9d2`, the same
+as <https://carbonsoft.sh>. The theme lives in `src/styles/zinc.css`, and code
+blocks use the `src/themes/carbon-blue.json` theme. The homepage's picture is
+drawn in dots by `src/lib/stipple.ts` from the paintings in `public/hero`. Run
+`npm run build:brand` to rebuild the favicons and the legacy spangle texture
+used by older benchmark dashboards.
 
 Before publishing:
 

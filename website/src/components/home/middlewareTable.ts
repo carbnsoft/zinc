@@ -96,7 +96,7 @@ export function snippet(syms: Iterable<string>): string {
 
 export type TokenKind = "fn" | "str" | "num" | "punct" | "prop" | "id" | "comment" | "ws";
 
-/** A small Go highlighter for the generated snippet, in the zinc-frost palette. */
+/** A small Go highlighter for the generated snippet, in the carbon-blue palette. */
 export function tokenize(code: string): { text: string; kind: TokenKind }[] {
   const out: { text: string; kind: TokenKind }[] = [];
   const re = /(\/\/[^\n]*)|("[^"]*")|(\d+)|([A-Za-z_]\w*)|(\s+)|([^\w\s"]+)/g;
