@@ -1,6 +1,6 @@
-// Renders the legacy Zinc spangle texture for older dashboards, plus favicons
-// from the higher-definition site texture. Output is deterministic for these
-// sources, so re-running the script only changes files when a source changes.
+// Renders the legacy Zinc spangle texture for older dashboards, plus the favicons:
+// a z drawn in the manner of the Carbon Software fold. Output is deterministic,
+// so re-running the script only changes files when the script changes.
 //
 //   node scripts/build-brand.mjs
 
@@ -44,20 +44,24 @@ function spangle(size, grains = 9, seed = 30) {
   return sharp(px, { raw: { width: size, height: size, channels: 3 } });
 }
 
-function label(size) {
-  const sym = Math.round(size * 0.42);
-  const num = Math.round(size * 0.2);
-  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
-  <text x="${size * 0.1}" y="${size * 0.24}" font-family="Menlo, monospace" font-size="${num}" fill="#2b3035">30</text>
-  <text x="${size / 2}" y="${size * 0.84}" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="${sym}" letter-spacing="-1" fill="#1e2226">Zn</text>
+// The z, in the manner of the Carbon Software fold: two bars, with the strip between them folded behind and so
+// fainter. White on Carbon's cobalt. The tab icon has rounded corners; the home-screen icon fills its square, as
+// the system rounds that one itself.
+const FOLD_Z = [
+  "M34 16H84V35H18V32C18 23.2 25.2 16 34 16Z M18 65H84V68C84 76.8 76.8 84 68 84H18Z",
+  "M54 35H84L48 65H18Z",
+];
+const fold = (rx, scale) =>
+  Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="${rx}" fill="#1b46c6"/>
+  <g transform="translate(50 50) scale(${scale}) translate(-51 -50)" fill="#ffffff">
+    <path d="${FOLD_Z[0]}"/><path d="${FOLD_Z[1]}" fill-opacity="0.4"/>
+  </g>
 </svg>`);
-}
 
 await spangle(256).png().toFile(out("zn-spangle.png"));
 
-for (const [name, size] of [["favicon.png", 64], ["apple-touch-icon.png", 180]]) {
-  const base = await sharp(out("zn-spangle-hd.webp")).resize(size, size).png().toBuffer();
-  await sharp(base).composite([{ input: label(size) }]).png().toFile(out(name));
-}
+await sharp(fold(22, 0.78)).resize(64, 64).png().toFile(out("favicon.png"));
+await sharp(fold(0, 0.72)).resize(180, 180).png().toFile(out("apple-touch-icon.png"));
 
 console.log("brand assets written to public/");
