@@ -1,5 +1,6 @@
 ---
 import fs from "node:fs";
+import ZMark from "../ZMark.astro";
 import path from "node:path";
 
 // The release shown in the hero comes from version.go, so it cannot drift.
@@ -50,7 +51,7 @@ const lines = source.split("\n").map(tokenize);
 <section class="lead z-band" data-sky>
   <div class="words">
     <p class="facts">
-      <span class="tile" aria-hidden="true"><b>30</b>Zn</span>
+      <span class="tile" aria-hidden="true"><ZMark /></span>
       <span>v{version}</span>
       <span>MIT</span>
       <span>Go 1.25+</span>
@@ -282,25 +283,18 @@ const lines = source.split("\n").map(tokenize);
   .facts span:not(.tile) {
     opacity: 0.78;
   }
+  /* The mark, cobalt on a white tile */
   .tile {
     background: var(--z-white);
     color: var(--z-blue);
     display: grid;
-    font: 560 0.95rem/1 var(--sl-font);
     height: 2.5rem;
-    letter-spacing: -0.03em;
-    padding-bottom: 0.4rem;
-    place-items: end center;
-    position: relative;
+    place-items: center;
     width: 2.5rem;
   }
-  .tile b {
-    font: 500 0.5rem/1 var(--sl-font-mono);
-    left: 0.3rem;
-    letter-spacing: 0;
-    opacity: 0.8;
-    position: absolute;
-    top: 0.28rem;
+  .tile :global(svg) {
+    height: 1.6rem;
+    width: 1.6rem;
   }
 
   /* net/http is set as code because it is code. */
