@@ -1,23 +1,15 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import { ExpressiveCodeTheme } from "@astrojs/starlight/expressive-code";
-import { readFileSync } from "node:fs";
 import { sidebar } from "./src/sidebar.mjs";
 
-const carbonBlue = ExpressiveCodeTheme.fromJSONString(
-  readFileSync(new URL("./src/themes/carbon-blue.json", import.meta.url), "utf-8"),
-);
-
-// The site is a two-colour print, cobalt and cream (the same as carbonsoft.sh). Code frames are cobalt plates
-// with cream type; `line` and `mute` are cream thinned into the cobalt.
-const plate = {
-  bg: "#1b46c6",
-  bar: "#1b46c6",
-  line: "#4b6ac9",
-  mute: "#a3b0de",
-  ink: "#f3e9d2",
-  light: "#fbf8ef",
+// Code frames follow the theme: Rosé Pine Dawn, warm like the cream page, in light; Tokyo Night in dark.
+// The chrome colours below are taken from each theme.
+const plates = {
+  light: { bg: "#fffaf3", bar: "#f2e9e1", line: "#dfdad9", mute: "#9893a5", ink: "#575279", accent: "#286983" },
+  dark: { bg: "#1a1b26", bar: "#16161e", line: "#2a2e42", mute: "#6b7394", ink: "#c0caf5", accent: "#7aa2f7" },
 };
+// Each override resolves per theme, so one setting covers both frames.
+const plate = Object.fromEntries(Object.keys(plates.light).map((key) => [key, ({ theme }) => plates[theme.type][key]]));
 
 export default defineConfig({
   site: "https://zinc.carbonsoft.sh",
@@ -72,6 +64,7 @@ export default defineConfig({
         ThemeSelect: "./src/components/ThemeSelect.astro",
         SiteTitle: "./src/components/SiteTitle.astro",
         PageTitle: "./src/components/PageTitle.astro",
+        SocialIcons: "./src/components/SocialIcons.astro",
       },
       head: [
         {
@@ -91,8 +84,8 @@ export default defineConfig({
       ],
       sidebar,
       expressiveCode: {
-        themes: [carbonBlue],
-        useStarlightDarkModeSwitch: false,
+        themes: ["tokyo-night", "rose-pine-dawn"],
+        useStarlightDarkModeSwitch: true,
         useStarlightUiThemeColors: false,
         styleOverrides: {
           borderRadius: "0px",
@@ -124,11 +117,11 @@ export default defineConfig({
             terminalTitlebarBorderBottomColor: plate.line,
             terminalTitlebarDotsForeground: plate.ink,
             terminalTitlebarDotsOpacity: "1",
-            inlineButtonBackground: plate.light,
+            inlineButtonBackground: plate.line,
             inlineButtonForeground: plate.ink,
             inlineButtonBorder: plate.line,
             inlineButtonBorderOpacity: "1",
-            tooltipSuccessBackground: plate.light,
+            tooltipSuccessBackground: plate.accent,
             tooltipSuccessForeground: plate.bg,
           },
         },

@@ -1,0 +1,72 @@
+---
+// Starlight's social links, then the Carbon Software button the blog and carbonsoft.sh carry in their bars.
+import Default from "@astrojs/starlight/components/SocialIcons.astro";
+---
+
+<Default />
+<a class="z-carbon" href="https://carbonsoft.sh" target="_blank" rel="noopener">
+  <svg viewBox="17 16 68 68" fill="currentColor" aria-hidden="true"><path d="M84 16H40C27.8 16 18 25.8 18 38V84L37 65V41C37 37.7 39.7 35 43 35H84Z"></path><path d="M37 65H84V84H18Z" fill-opacity=".42"></path></svg>
+  <span>Carbon Software</span>
+</a>
+
+<style>
+  /* A printed button with an offset frame that slides out under the pointer, as on the blog */
+  .z-carbon {
+    --frame: var(--z-blue);
+    align-items: center;
+    background: var(--z-blue);
+    color: var(--z-cream);
+    display: inline-flex;
+    font-size: 13px;
+    font-weight: 500;
+    gap: 0.55rem;
+    height: 2rem;
+    isolation: isolate;
+    margin-inline-start: 0.5rem;
+    padding: 0 0.95rem;
+    position: relative;
+    text-decoration: none;
+    transition: transform 0.35s var(--z-out), background-color 0.4s ease, color 0.4s ease;
+    white-space: nowrap;
+  }
+
+  .z-carbon::after {
+    border: 1px solid var(--frame);
+    content: "";
+    inset: 0;
+    position: absolute;
+    transition: transform 0.35s var(--z-out);
+    z-index: -1;
+  }
+
+  @media (hover: hover) {
+    .z-carbon:hover { transform: translate(-2px, -2px); }
+    .z-carbon:hover::after { transform: translate(5px, 5px); }
+  }
+
+  .z-carbon:active,
+  .z-carbon:active::after {
+    transform: none;
+  }
+
+  .z-carbon svg {
+    height: 1rem;
+    width: 1rem;
+  }
+
+  /* Over the homepage's sky the button turns white, like the rest of the bar */
+  :global(:root:has(.z-home):not([data-ground])) .z-carbon {
+    --frame: var(--z-white);
+    background: var(--z-white);
+    color: var(--z-blue);
+  }
+
+  @media (max-width: 40rem) {
+    .z-carbon { padding: 0 0.7rem; }
+    .z-carbon span { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .z-carbon, .z-carbon::after { transition: none; }
+  }
+</style>

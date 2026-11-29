@@ -504,7 +504,7 @@ const formula = elements.filter((e) => initial.has(e.sym));
 
   .bar button:hover {
     border-color: var(--z-plate-mute);
-    color: var(--z-white);
+    color: var(--z-plate-strong);
   }
 
   pre {
@@ -519,11 +519,11 @@ const formula = elements.filter((e) => initial.has(e.sym));
     tab-size: 4;
   }
 
-  pre :global(.t-fn) { color: var(--z-white); }
-  pre :global(.t-str) { color: var(--z-white); }
+  pre :global(.t-fn) { color: var(--z-code-fn); }
+  pre :global(.t-str) { color: var(--z-code-str); }
   pre :global(.t-num) { color: var(--z-code-num); }
-  pre :global(.t-punct) { color: #b4bfe4; }
-  pre :global(.t-prop) { color: var(--z-plate-ink); }
+  pre :global(.t-punct) { color: var(--z-code-punct); }
+  pre :global(.t-prop) { color: var(--z-code-prop); }
   pre :global(.t-comment) { color: var(--z-plate-mute); }
 
   @media (max-width: 72rem) {

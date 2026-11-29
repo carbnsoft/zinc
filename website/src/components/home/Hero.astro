@@ -374,7 +374,7 @@ const lines = source.split("\n").map(tokenize);
     opacity: 1;
   }
 
-  /* The demo, on the ground under the horizon: an editor and a terminal, on the cobalt plate the code blocks use */
+  /* The demo, on the ground under the horizon: an editor and a terminal, on the same plate as the code blocks */
   .first {
     display: grid;
     justify-items: center;
@@ -432,21 +432,22 @@ const lines = source.split("\n").map(tokenize);
   }
   /* The line that answered the current request. */
   .d-code .line[data-hit] {
-    background: color-mix(in oklab, var(--z-white) 13%, transparent);
-    border-left-color: var(--z-white);
+    background: color-mix(in oklab, var(--z-code-fn) 14%, transparent);
+    border-left-color: var(--z-code-fn);
   }
   .d-code :global(.t-id) { color: var(--z-plate-ink); }
-  .d-code :global(.t-kw) { color: var(--z-code-kw); font-weight: 600; }
+  .d-code :global(.t-kw) { color: var(--z-code-kw); }
   .d-code :global(.t-fn) { color: var(--z-code-fn); }
   .d-code :global(.t-ty) { color: var(--z-code-type); }
   .d-code :global(.t-str) { color: var(--z-code-str); }
   .d-code :global(.t-num) { color: var(--z-code-num); }
-  .d-code :global(.t-pn) { color: #b4bfe4; }
+  .d-code :global(.t-pn) { color: var(--z-code-punct); }
   .d-code :global(.t-cm) { color: var(--z-plate-mute); }
 
-  /* The terminal is the deeper blue */
+  /* The terminal is the darker strip of the same plate */
   .d-term {
-    background: var(--z-deep);
+    background: var(--z-plate-bar);
+    border-top: 1px solid var(--z-plate-line);
   }
   .d-bar {
     align-items: center;
@@ -461,13 +462,13 @@ const lines = source.split("\n").map(tokenize);
     gap: 0.3rem;
   }
   .d-steps i {
-    background: color-mix(in oklab, var(--z-white) 30%, transparent);
+    background: color-mix(in oklab, var(--z-plate-strong) 30%, transparent);
     height: 2px;
     transition: background-color 200ms ease, width 200ms ease;
     width: 0.6rem;
   }
   .d-steps i[data-on] {
-    background: var(--z-white);
+    background: var(--z-plate-strong);
     width: 1.2rem;
   }
   .d-screen {
@@ -488,7 +489,7 @@ const lines = source.split("\n").map(tokenize);
     visibility: hidden;
   }
   .cmd {
-    color: var(--z-white);
+    color: var(--z-plate-strong);
   }
   .prompt {
     color: var(--z-plate-mute);
@@ -498,10 +499,10 @@ const lines = source.split("\n").map(tokenize);
     margin-top: 0.5rem !important;
   }
   .d-run[data-code^="2"] .status {
-    color: var(--z-white);
+    color: var(--z-code-str);
   }
   .d-run[data-code^="4"] .status {
-    color: var(--z-code-str);
+    color: var(--z-code-bad);
   }
   .hdr {
     color: var(--z-plate-mute);
@@ -511,7 +512,7 @@ const lines = source.split("\n").map(tokenize);
     margin-top: 0.35rem !important;
   }
   .caret {
-    background: var(--z-white);
+    background: var(--z-plate-strong);
     display: inline-block;
     height: 0.95em;
     margin-left: 2px;

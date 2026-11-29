@@ -5,7 +5,6 @@
 // the parts to pick, the same height side by side. Every request
 // and response is from a real run against Zinc.
 import { Code } from "astro:components";
-import carbonBlue from "../../themes/carbon-blue.json";
 
 const code = `type CreateUser struct {
 	OrgID  string \`path:"org"\`
@@ -101,7 +100,7 @@ const markLines = (lines: number[]) => ({
       <div class="panes">
       {parts.map((p, i) => (
         <div class="pane" role="tabpanel" id={`spec-pane-${p.id}`} aria-labelledby={`spec-tab-${p.id}`} hidden={i !== 0}>
-          <div class="code"><Code code={code.replace(/\t/g, "    ")} lang="go" theme={carbonBlue as any} transformers={[markLines(p.marks)]} /></div>
+          <div class="code"><Code code={code.replace(/\t/g, "    ")} lang="go" themes={{ light: "rose-pine-dawn", dark: "tokyo-night" }} transformers={[markLines(p.marks)]} /></div>
           <p class="said"><span class="tag">In the spec</span><code>{p.spec}</code></p>
           <div class="exchange" aria-label="A real request and Zinc's response">
             {p.exchange.map((l) => (
@@ -309,7 +308,7 @@ const markLines = (lines: number[]) => ({
   }
 
   .file {
-    color: var(--z-white);
+    color: var(--z-plate-strong);
   }
 
   .serves {
@@ -385,12 +384,12 @@ const markLines = (lines: number[]) => ({
   }
 
   .code :global(.line.mark) {
-    background: color-mix(in oklab, var(--z-white) 13%, transparent);
-    box-shadow: inset 2px 0 0 var(--z-white);
+    background: color-mix(in oklab, var(--z-plate-strong) 13%, transparent);
+    box-shadow: inset 2px 0 0 var(--z-plate-strong);
   }
 
   .code :global(.line.mark)::before {
-    color: var(--z-white);
+    color: var(--z-plate-strong);
   }
 
   .said {
@@ -404,7 +403,7 @@ const markLines = (lines: number[]) => ({
   }
 
   .tag {
-    color: var(--z-white);
+    color: var(--z-plate-strong);
     font: 500 0.7rem/1 var(--sl-font-mono);
   }
 
@@ -417,7 +416,8 @@ const markLines = (lines: number[]) => ({
 
   /* A shorter pane's spare height goes here, at the bottom. */
   .exchange {
-    background: var(--z-deep);
+    background: var(--z-plate-bar);
+    border-top: 1px solid var(--z-plate-line);
     border-top: 1px solid var(--rule);
     flex: 1;
     font: var(--z-code-weight, 500) 0.76rem/1.55 var(--sl-font-mono);
@@ -442,11 +442,11 @@ const markLines = (lines: number[]) => ({
   }
 
   .exchange .in .dir {
-    color: var(--z-white);
+    color: var(--z-plate-strong);
   }
 
   .exchange .out {
-    color: var(--z-white);
+    color: var(--z-plate-strong);
     font-weight: 500;
   }
 
