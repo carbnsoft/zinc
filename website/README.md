@@ -14,9 +14,9 @@ the sidebar is configured in `src/sidebar.mjs`.
 The site is a two-colour print, cobalt `#1b46c6` and cream `#f3e9d2`, the same
 as <https://carbonsoft.sh>. The theme lives in `src/styles/zinc.css`, and code
 blocks use Rosé Pine Dawn in light and Tokyo Night in dark. The homepage's picture is
-drawn in dots by `src/lib/stipple.ts` from the paintings in `public/hero`. Run
-`npm run build:brand` to rebuild the favicons and the legacy spangle texture
-used by older benchmark dashboards.
+drawn in dots by `src/lib/stipple.ts` from the pictures in `public/hero`, which
+`npm run build:hero` draws. Run `npm run build:brand` to rebuild the favicons
+and the legacy spangle texture used by older benchmark dashboards.
 
 Before publishing:
 
