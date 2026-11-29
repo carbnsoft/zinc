@@ -54,23 +54,52 @@
   --z-panel-soft: color-mix(in oklab, var(--z-blue) 6%, var(--z-cream));
   --z-zn: var(--z-blue);
   --z-zn-soft: color-mix(in oklab, var(--z-blue) 9%, var(--z-cream));
-  /* Code plates: cobalt, with cream type */
-  --z-plate: var(--z-blue);
-  --z-plate-bar: var(--z-blue);
-  --z-plate-line: color-mix(in oklab, var(--z-cream) 24%, var(--z-blue));
-  --z-plate-ink: var(--z-cream);
-  --z-plate-mute: color-mix(in oklab, var(--z-cream) 62%, var(--z-blue));
-  --z-code-kw: #ffffff;
-  --z-code-fn: #ffffff;
-  --z-code-type: #c6d3ff;
-  --z-code-str: #ffe9a8;
-  --z-code-num: #ffe9a8;
+  /* Code plates follow the theme: Rosé Pine Dawn on the light page, Tokyo Night on a dark one */
+  --z-plate: #fffaf3;
+  --z-plate-bar: #f2e9e1;
+  --z-plate-line: #dfdad9;
+  --z-plate-ink: #575279;
+  --z-plate-strong: #286983;
+  --z-plate-mute: #9893a5;
+  --z-code-kw: #907aa9;
+  --z-code-fn: #d7827e;
+  --z-code-type: #56949f;
+  --z-code-str: #ea9d34;
+  --z-code-num: #b4637a;
+  --z-code-punct: #797593;
+  --z-code-prop: #286983;
+  --z-code-bad: #b4637a;
   --z-rivet: var(--z-blue);
   --z-note: var(--z-blue);
   --z-tip: var(--z-blue);
   --z-caution: var(--z-blue);
   --z-danger: var(--z-blue);
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --z-plate: #1a1b26;
+  --z-plate-bar: #16161e;
+  --z-plate-line: #2a2e42;
+  --z-plate-ink: #c0caf5;
+  --z-plate-strong: #ffffff;
+  --z-plate-mute: #6b7394;
+  --z-code-kw: #bb9af7;
+  --z-code-fn: #7aa2f7;
+  --z-code-type: #2ac3de;
+  --z-code-str: #9ece6a;
+  --z-code-num: #ff9e64;
+  --z-code-punct: #89ddff;
+  --z-code-prop: #73daca;
+  --z-code-bad: #f7768e;
+}
+
+/* Homepage <Code> blocks carry both themes; Shiki writes the dark colours as variables. */
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
 }
 
 html {
@@ -205,7 +234,7 @@ header.header::after {
   to { transform: scaleX(1); }
 }
 
-.social-icons a,
+.social-icons a:not(.z-carbon),
 .search-button,
 site-search button[data-open-modal] {
   border-radius: 0 !important;
@@ -217,12 +246,12 @@ site-search button[data-open-modal] {
   display: none;
 }
 
-.social-icons a {
+.social-icons a:not(.z-carbon) {
   opacity: 0.78;
   transition: opacity 0.3s ease;
 }
 
-.social-icons a:hover {
+.social-icons a:not(.z-carbon):hover {
   opacity: 1;
 }
 
