@@ -1,5 +1,5 @@
-// Renders the site's favicons, the element tile in the site's cobalt with white
-// lettering, and the legacy Zinc spangle texture for older benchmark dashboards.
+// Renders the site's favicons, a z drawn in the manner of the Carbon Software
+// fold, and the legacy Zinc spangle texture for older benchmark dashboards.
 // Output is deterministic, so re-running the script changes nothing.
 //
 //   node scripts/build-brand.mjs
@@ -44,22 +44,27 @@ function spangle(size, grains = 9, seed = 30) {
   return sharp(px, { raw: { width: size, height: size, channels: 3 } });
 }
 
-// The element tile: number 30 and symbol Zn, white on the site's cobalt. The
+// The z, in the manner of the Carbon Software fold: two bars, with the strip
+// between them folded behind and so fainter, white on the site's cobalt. The
 // browser tab's icon has rounded corners; the touch icon is a full square,
 // because the system rounds it.
+const FOLD_Z = [
+  "M34 16H84V35H18V32C18 23.2 25.2 16 34 16Z M18 65H84V68C84 76.8 76.8 84 68 84H18Z",
+  "M54 35H84L48 65H18Z",
+];
 function tile(size, radius) {
-  const sym = Math.round(size * 0.44);
-  const num = Math.round(size * 0.19);
-  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
-  <rect width="${size}" height="${size}" rx="${size * radius}" fill="#1b46c6"/>
-  <text x="${size * 0.13}" y="${size * 0.27}" font-family="Menlo, monospace" font-size="${num}" fill="#ffffff" fill-opacity="0.8">30</text>
-  <text x="${size / 2}" y="${size * 0.82}" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="${sym}" letter-spacing="-1" fill="#ffffff">Zn</text>
+  const scale = radius ? 0.78 : 0.72;
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="${100 * radius}" fill="#1b46c6"/>
+  <g transform="translate(50 50) scale(${scale}) translate(-51 -50)" fill="#ffffff">
+    <path d="${FOLD_Z[0]}"/><path d="${FOLD_Z[1]}" fill-opacity="0.4"/>
+  </g>
 </svg>`);
 }
 
 await spangle(256).png().toFile(out("zn-spangle.png"));
 
-for (const [name, size, radius] of [["favicon.png", 64, 0.2], ["apple-touch-icon.png", 180, 0]]) {
+for (const [name, size, radius] of [["favicon.png", 64, 0.22], ["apple-touch-icon.png", 180, 0]]) {
   await sharp(tile(size, radius)).png().toFile(out(name));
 }
 

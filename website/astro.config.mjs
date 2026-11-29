@@ -54,7 +54,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Zinc",
-      favicon: "/favicon.png?v=20261129",
+      favicon: "/favicon.png?v=20261129-z",
       customCss: ["@fontsource-variable/geist", "@fontsource-variable/geist-mono", "./src/styles/zinc.css"],
       editLink: {
         baseUrl: "https://github.com/0mjs/zinc/edit/dev/website/",
