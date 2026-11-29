@@ -136,6 +136,12 @@ body {
   text-align: center;
 }
 
+.z-brand-mark {
+  flex: none;
+  height: 1.45rem;
+  width: 1.45rem;
+}
+
 .z-word {
   font: 560 0.97rem/1 var(--sl-font);
   letter-spacing: -0.02em;

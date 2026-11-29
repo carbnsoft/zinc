@@ -44,14 +44,11 @@ function spangle(size, grains = 9, seed = 30) {
   return sharp(px, { raw: { width: size, height: size, channels: 3 } });
 }
 
-// The z, in the manner of the Carbon Software fold: two bars, with the strip
-// between them folded behind and so fainter, white on the site's cobalt. The
-// browser tab's icon has rounded corners; the touch icon is a full square,
-// because the system rounds it.
-const FOLD_Z = [
-  "M34 16H84V35H18V32C18 23.2 25.2 16 34 16Z M18 65H84V68C84 76.8 76.8 84 68 84H18Z",
-  "M54 35H84L48 65H18Z",
-];
+// The Zinc mark (src/assets/brand, and the same paths in src/components/ZMark.astro): a z in the manner of the
+// Carbon Software fold, one strip with a single rounded corner that folds under into a lighter lower bar. White on
+// the site's cobalt. The browser tab's icon has rounded corners; the touch icon is a full square, because the system
+// rounds it.
+const FOLD_Z = ["M18 16H62C74.2 16 84 25.8 84 38L41 84H18V77L60 35H18Z", "M41 84L60 65H84V84Z"];
 function tile(size, radius) {
   const scale = radius ? 0.78 : 0.72;
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100">
