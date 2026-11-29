@@ -1,11 +1,12 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import { sidebar } from "./src/sidebar.mjs";
+import { dawnString } from "./src/lib/dawn.mjs";
 
 // Code frames follow the theme: Rosé Pine Dawn, warm like the cream page, in light; Tokyo Night in dark.
 // The chrome colours below are taken from each theme.
 const plates = {
-  light: { bg: "#fffaf3", bar: "#f2e9e1", line: "#dfdad9", mute: "#9893a5", ink: "#575279", accent: "#286983" },
+  light: { bg: "#fffaf3", bar: "#f2e9e1", line: "#dfdad9", mute: "#64606c", ink: "#575279", accent: "#286983" },
   dark: { bg: "#1a1b26", bar: "#16161e", line: "#2a2e42", mute: "#6b7394", ink: "#c0caf5", accent: "#7aa2f7" },
 };
 // Each override resolves per theme, so one setting covers both frames.
@@ -13,6 +14,8 @@ const plate = Object.fromEntries(Object.keys(plates.light).map((key) => [key, ({
 
 export default defineConfig({
   site: "https://zinc.carbonsoft.sh",
+  // Every page inlines its CSS, so the first paint waits on no stylesheet request.
+  build: { inlineStylesheets: "always" },
   redirects: {
     "/getting-started/installation": "/guide/installation",
     "/getting-started/quick-start": "/guide/quickstart",
@@ -85,8 +88,17 @@ export default defineConfig({
       sidebar,
       expressiveCode: {
         themes: ["tokyo-night", "rose-pine-dawn"],
+        // Rosé Pine Dawn prints strings in gold, which turns ochre once darkened to read on the plate; use moss green.
+        customizeTheme: (theme) => {
+          if (theme.name !== "rose-pine-dawn") return;
+          for (const rule of theme.settings) {
+            if (rule.settings?.foreground?.toLowerCase().startsWith("#ea9d34")) rule.settings.foreground = dawnString;
+          }
+        },
         useStarlightDarkModeSwitch: true,
         useStarlightUiThemeColors: false,
+        // Code styles go inline with the page CSS rather than in a stylesheet that blocks the first paint.
+        emitExternalStylesheet: false,
         styleOverrides: {
           borderRadius: "0px",
           borderColor: plate.line,

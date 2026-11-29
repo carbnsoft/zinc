@@ -5,6 +5,7 @@
 // the parts to pick, the same height side by side. Every request
 // and response is from a real run against Zinc.
 import { Code } from "astro:components";
+import { dawnContrast } from "../../lib/dawn.mjs";
 
 const code = `type CreateUser struct {
 	OrgID  string \`path:"org"\`
@@ -100,7 +101,7 @@ const markLines = (lines: number[]) => ({
       <div class="panes">
       {parts.map((p, i) => (
         <div class="pane" role="tabpanel" id={`spec-pane-${p.id}`} aria-labelledby={`spec-tab-${p.id}`} hidden={i !== 0}>
-          <div class="code"><Code code={code.replace(/\t/g, "    ")} lang="go" themes={{ light: "rose-pine-dawn", dark: "tokyo-night" }} transformers={[markLines(p.marks)]} /></div>
+          <div class="code"><Code code={code.replace(/\t/g, "    ")} lang="go" themes={{ light: "rose-pine-dawn", dark: "tokyo-night" }} transformers={[markLines(p.marks), dawnContrast]} /></div>
           <p class="said"><span class="tag">In the spec</span><code>{p.spec}</code></p>
           <div class="exchange" aria-label="A real request and Zinc's response">
             {p.exchange.map((l) => (

@@ -2,6 +2,7 @@
 // One request's journey through Zinc. Stages are in execution order: app
 // middleware runs before routing, then binding, then the response.
 import { Code } from "astro:components";
+import { dawnContrast } from "../../lib/dawn.mjs";
 
 interface Line { dir: "in" | "out" | "meta"; text: string }
 interface Stage {
@@ -130,7 +131,7 @@ const markLine = (n: number) => ({
   <div class="body">
     <ol class="stations" role="tablist" aria-label="Stages of a request" aria-orientation="vertical">
       {stages.map((s, i) => (
-        <li>
+        <li role="presentation">
           <button role="tab" id={`stage-${s.id}`} aria-controls={`pane-${s.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-stage={i}>
             <span class="marker" aria-hidden="true">{i + 1}</span>
             <span class="text">
@@ -153,7 +154,7 @@ const markLine = (n: number) => ({
       <div class="panes">
         {stages.map((s, i) => (
           <div class="pane" role="tabpanel" id={`pane-${s.id}`} aria-labelledby={`stage-${s.id}`} hidden={i !== 0} data-pane={i}>
-            <div class="code"><Code code={s.code.replace(/\t/g, "    ")} lang="go" themes={{ light: "rose-pine-dawn", dark: "tokyo-night" }} transformers={[markLine(s.mark)]} /></div>
+            <div class="code"><Code code={s.code.replace(/\t/g, "    ")} lang="go" themes={{ light: "rose-pine-dawn", dark: "tokyo-night" }} transformers={[markLine(s.mark), dawnContrast]} /></div>
             <p class="annot"><span class="ln">L{s.mark}</span>{s.note}<a href={s.href}>Guide →</a></p>
             <div class="exchange" aria-label="What this code does over HTTP">
               {s.exchange.map((l) => (
@@ -470,7 +471,6 @@ const markLine = (n: number) => ({
     font: 500 0.62rem/1 var(--sl-font-mono);
     font-style: normal;
     letter-spacing: 0;
-    opacity: 0.7;
   }
 
   .files button.on {
