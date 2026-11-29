@@ -149,41 +149,13 @@ const formula = elements.filter((e) => initial.has(e.sym));
 </script>
 
 <style>
-  /* The quiet metal finishes distinguish families by tone and grain;
-     selected elements keep the more detailed Zinc spangle. */
-  .elements :global([data-group="observe"]) {
-    --plate-image: url("/middleware-metals/observe-copper.webp");
-    --plate-ink: #fff9f2;
-    --plate-muted-ink: #fff1e5;
-    --plate-edge: #7d4e30;
-  }
-  .elements :global([data-group="contain"]) {
-    --plate-image: url("/middleware-metals/contain-titanium.webp");
-    --plate-ink: #17202d;
-    --plate-muted-ink: #334052;
-    --plate-edge: #a6aab7;
-  }
-  .elements :global([data-group="shape"]) {
-    --plate-image: url("/middleware-metals/shape-chromium.webp");
-    --plate-ink: #152033;
-    --plate-muted-ink: #2f415a;
-    --plate-edge: #9fb2c9;
-  }
-  .elements :global([data-group="guard"]) {
-    --plate-image: url("/middleware-metals/guard-iron.webp");
-    --plate-ink: #f8fafc;
-    --plate-muted-ink: #dce4ec;
-    --plate-edge: #38434e;
-  }
-  .elements :global([data-group="carry"]) {
-    --plate-image: url("/middleware-metals/carry-aluminium.webp");
-    --plate-ink: #202a34;
-    --plate-muted-ink: #374451;
-    --plate-edge: #bbc2c9;
-  }
-
+  /* Every part is a ruled tile in the page's ink; a chosen one is printed the other way round, cream on cobalt.
+     The families are told apart by their rows and names, so they need no colours of their own. */
   .elements :global([data-group]) {
-    --plate: var(--plate-image) var(--plate-position, 0 0) / 320px repeat;
+    --plate: transparent;
+    --plate-ink: var(--z-blue);
+    --plate-muted-ink: var(--z-muted);
+    --plate-edge: var(--z-line-strong);
   }
 
   .head {
@@ -204,8 +176,8 @@ const formula = elements.filter((e) => initial.has(e.sym));
 
   h2 {
     color: var(--z-text);
-    font: 600 clamp(1.9rem, 3.4vw, 2.6rem) / 1.08 var(--sl-font);
-    letter-spacing: -0.035em;
+    font: 380 clamp(2.1rem, 4.2vw, 3.4rem) / 1.03 var(--sl-font);
+    letter-spacing: -0.045em;
     margin: 0;
     max-width: 20ch;
     text-wrap: balance;
@@ -222,7 +194,7 @@ const formula = elements.filter((e) => initial.has(e.sym));
   .cast code {
     background: var(--sl-color-bg-inline-code);
     border: 1px solid var(--sl-color-hairline);
-    border-radius: var(--z-radius-sm);
+    border-radius: 0;
     color: var(--z-text);
     font: 400 0.84em var(--sl-font-mono);
     padding: 0.05em 0.35em;
@@ -246,7 +218,7 @@ const formula = elements.filter((e) => initial.has(e.sym));
   .bar button {
     background: transparent;
     border: 1px solid var(--sl-color-hairline);
-    border-radius: 999px;
+    border-radius: 0;
     color: var(--z-muted);
     cursor: pointer;
     font: 500 0.8rem/1 var(--sl-font);
@@ -257,8 +229,8 @@ const formula = elements.filter((e) => initial.has(e.sym));
   .presets button:hover,
   .presets button[aria-pressed="true"],
   .clear:hover {
-    border-color: var(--z-muted);
-    color: var(--z-text);
+    border-color: var(--z-blue);
+    color: var(--z-blue);
   }
 
   /* One grid per family, sharing column widths so the tiles line up. */
@@ -286,11 +258,17 @@ const formula = elements.filter((e) => initial.has(e.sym));
     padding: 0.3rem 0.6rem 0.3rem 0.75rem;
   }
 
+  /* The start that is chosen is printed the other way round */
+  .presets button[aria-pressed="true"] {
+    background: var(--z-blue);
+    border-color: var(--z-blue);
+    color: var(--z-cream);
+  }
   .chip {
     align-items: center;
     background: var(--plate);
     border: 1px solid var(--plate-edge);
-    border-radius: 4px;
+    border-radius: 0;
     color: var(--plate-ink);
     display: inline-flex;
     font: 400 0.72rem/1 var(--z-font-display);
@@ -331,7 +309,7 @@ const formula = elements.filter((e) => initial.has(e.sym));
     aspect-ratio: 1 / 0.92;
     background: var(--plate);
     border: 1px solid var(--plate-edge);
-    border-radius: 6px;
+    border-radius: 0;
     color: var(--plate-ink);
     cursor: pointer;
     display: grid;
@@ -344,11 +322,9 @@ const formula = elements.filter((e) => initial.has(e.sym));
     width: 100%;
   }
 
-  /* Selecting a part galvanizes it: the same spangle as the Zinc tile. */
+  /* Selecting a part galvanizes it: it takes the coat's own cobalt. */
   .period li > button::after {
-    background: #c9ced3 url("/zn-spangle-hd.webp") center / 180px auto;
-    border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    background: var(--z-blue);
     content: "";
     inset: -1px;
     opacity: 0;
@@ -365,14 +341,12 @@ const formula = elements.filter((e) => initial.has(e.sym));
 
   .period li:hover > button,
   .period li > button:focus-visible {
-    box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    border-color: var(--z-blue);
     transform: translateY(-2px);
   }
 
   .period li[data-on] > button {
-    border-color: transparent;
-    outline: 2px solid var(--z-text);
-    outline-offset: 2px;
+    border-color: var(--z-blue);
   }
 
   .period li[data-on] > button::after {
@@ -381,12 +355,12 @@ const formula = elements.filter((e) => initial.has(e.sym));
 
   .period li[data-on] > button > *,
   .period li[data-on] .doc {
-    color: #1a1d21;
+    color: var(--z-cream);
   }
 
   .period li[data-on] .num,
   .period li[data-on] .fn {
-    color: #3a4047;
+    color: var(--z-plate-mute);
   }
 
   .num {
@@ -420,7 +394,7 @@ const formula = elements.filter((e) => initial.has(e.sym));
 
   .doc {
     align-items: center;
-    border-radius: 4px;
+    border-radius: 0;
     color: var(--plate-muted-ink);
     display: inline-flex;
     font-size: 0.72rem;
@@ -442,14 +416,14 @@ const formula = elements.filter((e) => initial.has(e.sym));
 
   .doc:hover,
   .doc:focus-visible {
-    background: rgba(0, 0, 0, 0.18);
+    background: color-mix(in oklab, currentColor 16%, transparent);
     opacity: 1;
   }
 
   /* The compound: a formula and the code it stands for. */
   .compound {
     border: 1px solid var(--sl-color-hairline-light);
-    border-radius: 10px;
+    border-radius: 0;
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     margin-top: 1.25rem;
@@ -481,12 +455,11 @@ const formula = elements.filter((e) => initial.has(e.sym));
 
   .formula :global(.part) {
     align-items: center;
-    background: var(--plate);
-    border: 1px solid var(--plate-edge);
-    border-radius: 5px;
-    color: var(--plate-ink);
+    background: var(--z-blue);
+    border: 1px solid var(--z-blue);
+    color: var(--z-cream);
     display: inline-flex;
-    font: 400 0.95rem/1 var(--z-font-display);
+    font: 500 0.95rem/1 var(--sl-font);
     height: 2.2rem;
     justify-content: center;
     min-width: 2.2rem;
@@ -506,7 +479,7 @@ const formula = elements.filter((e) => initial.has(e.sym));
 
   .code-side {
     background: var(--z-plate);
-    border-left: 1px solid #1f242a;
+    border-left: 1px solid var(--z-plate-line);
     display: grid;
     grid-template-rows: auto 1fr;
     min-width: 0;
@@ -514,8 +487,8 @@ const formula = elements.filter((e) => initial.has(e.sym));
 
   .bar {
     align-items: center;
-    border-bottom: 1px solid #1f242a;
-    color: #8b95a3;
+    border-bottom: 1px solid var(--z-plate-line);
+    color: var(--z-plate-mute);
     display: flex;
     font: 400 0.72rem/1 var(--sl-font-mono);
     justify-content: space-between;
@@ -523,21 +496,21 @@ const formula = elements.filter((e) => initial.has(e.sym));
   }
 
   .bar button {
-    border-color: #2f353d;
-    color: #aeb7c2;
+    border-color: var(--z-plate-line);
+    color: var(--z-plate-mute);
     font-size: 0.72rem;
     padding: 0.35rem 0.65rem;
   }
 
   .bar button:hover {
-    border-color: #59626d;
-    color: #e5e9f0;
+    border-color: var(--z-plate-mute);
+    color: var(--z-white);
   }
 
   pre {
     background: transparent;
     border: 0;
-    color: #d8dee9;
+    color: var(--z-plate-ink);
     font: var(--z-code-weight) 0.8rem/1.6 var(--sl-font-mono);
     margin: 0;
     min-height: 13.5rem;
@@ -546,12 +519,12 @@ const formula = elements.filter((e) => initial.has(e.sym));
     tab-size: 4;
   }
 
-  pre :global(.t-fn) { color: #88c0d0; }
-  pre :global(.t-str) { color: #a3be8c; }
-  pre :global(.t-num) { color: #b48ead; }
-  pre :global(.t-punct) { color: #7d889a; }
-  pre :global(.t-prop) { color: #c3cddb; }
-  pre :global(.t-comment) { color: #6c788e; }
+  pre :global(.t-fn) { color: var(--z-white); }
+  pre :global(.t-str) { color: var(--z-white); }
+  pre :global(.t-num) { color: var(--z-code-num); }
+  pre :global(.t-punct) { color: #b4bfe4; }
+  pre :global(.t-prop) { color: var(--z-plate-ink); }
+  pre :global(.t-comment) { color: var(--z-plate-mute); }
 
   @media (max-width: 72rem) {
     .period {
@@ -587,7 +560,7 @@ const formula = elements.filter((e) => initial.has(e.sym));
 
     .code-side {
       border-left: 0;
-      border-top: 1px solid #1f242a;
+      border-top: 1px solid var(--z-plate-line);
     }
 
     .role {
