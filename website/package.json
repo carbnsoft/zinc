@@ -7,6 +7,7 @@
     "dev": "astro dev --force",
     "build": "astro build --force",
     "build:brand": "node scripts/build-brand.mjs",
+    "build:hero": "node scripts/build-hero.mjs",
     "check:docs": "node scripts/check-docs.mjs",
     "check:examples": "node scripts/check-go-examples.mjs",
     "check:links": "node scripts/check-built-links.mjs",

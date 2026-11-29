@@ -71,10 +71,11 @@ const lines = source.split("\n").map(tokenize);
       <span class="copy" data-copy-label>Copy</span>
     </button>
   </div>
-  <!-- The ground: an ellipse far wider than the page, whose top edge is the horizon. Three galvanised things take
-       turns standing on it, printed in dots (src/lib/stipple.ts): a bucket, a watering can, and a nut and bolt -->
+  <!-- The ground: an ellipse far wider than the page, whose top edge is the horizon. Three pictures of galvanizing
+       take turns standing on it, printed in dots (src/lib/stipple.ts): steel going into the zinc kettle, zinc's cell
+       in the periodic table, and a stack of zinc ingots. scripts/build-hero.mjs draws them -->
   <div class="ground" aria-hidden="true"></div>
-  <canvas class="dots" aria-hidden="true" data-pictures="/hero/bucket.webp,/hero/can.webp,/hero/bolt.webp"></canvas>
+  <canvas class="dots" aria-hidden="true" data-pictures="/hero/dip.webp,/hero/cell.webp,/hero/ingots.webp"></canvas>
 </section>
 
 <section class="first">
